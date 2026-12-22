@@ -1,0 +1,58 @@
+SalvaChats - Backup de WhatsApp de iPhone y Android a tu PC
+===========================================================
+
+Qué hace
+--------
+Saca de una copia de seguridad del iPhone (hecha en este PC) todo lo de WhatsApp
+y lo guarda en carpetas normales en tu Escritorio (el de Windows, aunque esté en otra unidad):
+
+  WhatsApp_iPhone\
+     Mamá\
+        Fotos\    2025-12-21_085500_xxxx.jpg   (con la fecha del mensaje)
+        Videos\
+        chat.txt  (la conversación en texto)
+     Familia\ ...
+     _base_de_datos\ChatStorage.sqlite   (copia completa de los chats)
+
+No modifica nada en el iPhone ni en la copia de seguridad: solo lee.
+
+Paso 1 - Hacer la copia del iPhone (una vez, o cada vez que quieras actualizar)
+-------------------------------------------------------------------------------
+1. Instala "Dispositivos Apple" (Apple Devices) desde la Microsoft Store, o iTunes.
+   (En la app, el botón "Cómo crear una copia del iPhone" te lleva a la Store.)
+2. Conecta el iPhone por cable, desbloquéalo y pulsa "Confiar".
+3. En "General" > "Copias de seguridad" elige
+   "Hacer copia de seguridad de todos los datos del iPhone en este ordenador".
+   Si marcas "Cifrar copia local", apunta la contraseña: la app te la pedirá.
+4. Pulsa "Realizar copia ahora" y espera a que acabe.
+
+Paso 2 - Sacar las fotos y vídeos de WhatsApp
+---------------------------------------------
+1. Haz doble clic en Iniciar.bat
+   (la primera vez instala Python si no lo tienes; luego vuelve a abrirlo).
+2. Elige la copia en la lista (sale la más reciente arriba).
+3. Si dice "Cifrada: Sí", escribe la contraseña.
+4. Marca lo que quieras guardar (por defecto Fotos y Vídeos) y pulsa
+   "Exportar datos seleccionados".
+
+Notas
+-----
+- Solo aparece lo que el iPhone tiene descargado. Si en WhatsApp algunas fotos
+  antiguas salen borrosas (sin descargar), no estarán en la copia.
+- Si tienes WhatsApp Business también se incluye.
+- Crear_EXE.bat (opcional) genera un SalvaChats.exe (en la carpeta dist) que funciona sin Python.
+
+Móviles Android
+---------------
+Arriba a la derecha elige "Teléfono: Android".
+1. Conecta el móvil por cable USB, desbloquéalo y, en la notificación del USB,
+   elige "Transferencia de archivos". La app lo detecta sola (no hace falta copia).
+2. Marca qué guardar, si quieres un rango de fechas, y pulsa "Exportar datos seleccionados".
+Se guarda así, con el nombre original de WhatsApp y su fecha:
+  WhatsApp_Android\
+     Fotos\2026\12 - Diciembre\IMG-20261215-WA0003.jpg
+     Fotos\2026\12 - Diciembre\Enviados\...   (solo si marcas "Incluir lo que yo envié")
+     Vídeos\ ...   Audios\ ...   Documentos\ ...   Stickers\ ...
+- Con "No repetir lo ya copiado" la siguiente vez solo copia lo nuevo.
+- En Android no se puede separar por chat ni ver las conversaciones.
+- Si tu móvil aparece como una unidad (E:, F:...), usa "Elegir carpeta...".

@@ -1,0 +1,255 @@
+<p align="center">
+  <img src="docs/img/banner.png" alt="SalvaChats: backup de WhatsApp de iPhone y Android a tu PC" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0B5F73?logo=windows&logoColor=white">
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-14A3A8?logo=python&logoColor=white">
+  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-17714B">
+  <img alt="100 % local" src="https://img.shields.io/badge/datos-100%25%20local-555">
+</p>
+
+<p align="center">
+  <b>Guarda las fotos, vídeos, audios, documentos y conversaciones de WhatsApp en carpetas normales de tu PC.</b><br>
+  Sin subir nada a Internet, sin tocar el móvil y sin pagar nada.
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>⬇️ Descargar SalvaChats para Windows</b></a>
+  &nbsp;·&nbsp; <a href="#cómo-se-usa">Cómo se usa</a>
+  &nbsp;·&nbsp; <a href="Manual_SalvaChats.pdf">Manual en PDF</a>
+  &nbsp;·&nbsp; <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+</p>
+
+> [!NOTE]
+> SalvaChats es un proyecto independiente. **No está afiliado, patrocinado ni aprobado por WhatsApp LLC, Meta Platforms ni Apple Inc.** «WhatsApp», «iPhone» e «iOS» son marcas de sus respectivos dueños y aquí solo se usan para explicar con qué funciona la app.
+
+---
+
+## Índice
+
+- [¿Qué es SalvaChats?](#qué-es-salvachats)
+- [Capturas](#capturas)
+- [Qué puede hacer](#qué-puede-hacer)
+- [Cómo se usa](#cómo-se-usa)
+- [Qué se guarda y dónde](#qué-se-guarda-y-dónde)
+- [Privacidad](#privacidad)
+- [Limitaciones](#limitaciones)
+- [Preguntas frecuentes](#preguntas-frecuentes)
+- [Para desarrolladores](#para-desarrolladores)
+- [Créditos y componentes de terceros](#créditos-y-componentes-de-terceros)
+- [Licencia](#licencia)
+- [English](#english)
+
+## ¿Qué es SalvaChats?
+
+WhatsApp no tiene un botón para bajar todas tus fotos y chats al ordenador. SalvaChats lo hace por ti:
+
+- **iPhone:** lee la copia de seguridad que haces en tu PC con *Dispositivos Apple* (o iTunes) y saca todo lo de WhatsApp, **ordenado por chat** y con la **fecha real** de cada mensaje en el nombre del archivo.
+- **Android:** conectas el móvil por cable y copia la carpeta de WhatsApp a tu PC, ordenada por tipo, año y mes.
+
+Además puedes **leer tus conversaciones** dentro de la app, como en el móvil, con fotos, vídeos y notas de voz que suenan sin salir de la ventana.
+
+## Capturas
+
+<p align="center">
+  <img src="docs/img/01_principal.png" alt="Pantalla principal: elegir la copia del iPhone y qué guardar" width="85%">
+  <br><sub>Pantalla principal: eliges la copia, marcas qué quieres guardar y pulsas un botón.</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/img/03_ver_conversaciones.png" alt="Visor de conversaciones"><br><sub><b>Ver conversaciones:</b> buscador, burbujas, miniaturas y audios que suenan dentro.</sub></td>
+    <td width="50%"><img src="docs/img/02_varias_copias.png" alt="Varias copias de distintos iPhone"><br><sub><b>Varias copias:</b> detecta todas las copias del PC y te dice modelo, versión de iOS y fecha.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/04_android.png" alt="Modo Android"><br><sub><b>Android:</b> por cable USB, con rango de fechas y sin repetir lo ya copiado.</sub></td>
+    <td><img src="docs/img/05_terminado.png" alt="Copia terminada"><br><sub><b>¡Listo!</b> Te dice cuánto ha guardado y te abre la carpeta.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/06_ayuda.png" alt="Ayuda integrada"><br><sub><b>Ayuda integrada</b> (tecla F1) con los problemas más frecuentes.</sub></td>
+    <td><img src="docs/img/07_modelos.png" alt="Ficha del iPhone"><br><sub><b>Ficha del iPhone:</b> modelo, iOS, capacidad y nº de serie (oculto hasta que pulses «Mostrar»).</sub></td>
+  </tr>
+</table>
+
+## Qué puede hacer
+
+| | iPhone | Android |
+|---|:---:|:---:|
+| Fotos, vídeos, audios, documentos y stickers | ✅ | ✅ |
+| Una carpeta por cada chat | ✅ | — |
+| Fecha del mensaje en el nombre del archivo | ✅ | ✅ (la original de WhatsApp) |
+| Conversaciones en texto (`chat.txt`) | ✅ | — |
+| Ver los chats dentro de la app, con audios | ✅ | — |
+| Exportar un solo chat | ✅ | — |
+| Copias cifradas (con tu contraseña) | ✅ | no hace falta |
+| WhatsApp Business | ✅ | ✅ |
+| Rango de fechas y «no repetir lo ya copiado» | — | ✅ |
+| Separar lo que enviaste tú | — | ✅ |
+
+Y también:
+
+- Detecta si te falta *Dispositivos Apple* y te ofrece instalarlo desde la Microsoft Store.
+- Muestra la capacidad del iPhone si está conectado por cable.
+- Guarda en tu Escritorio real, aunque lo tengas movido a otra unidad.
+- **Solo lee.** No cambia nada en el móvil ni en la copia de seguridad.
+
+## Cómo se usa
+
+> 📘 ¿Prefieres una guía completa con capturas? Está todo en el [**manual de usuario (PDF)**](Manual_SalvaChats.pdf).
+
+### Opción A: el programa ya hecho (recomendado)
+
+1. Descarga `SalvaChats.exe` desde [Releases](../../releases/latest).
+2. Haz doble clic. No hace falta instalar nada más.
+
+> Windows puede avisar con «Windows protegió su PC» porque el programa no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
+
+### Opción B: desde el código (con Python)
+
+1. Descarga el proyecto (botón verde **Code → Download ZIP**) y descomprímelo.
+2. Doble clic en **`Iniciar.bat`**. La primera vez instala Python y lo que falta; luego vuelve a abrirlo.
+
+### iPhone, paso a paso
+
+1. Instala **Dispositivos Apple** desde la Microsoft Store (o iTunes).
+2. Conecta el iPhone por cable, desbloquéalo y pulsa **Confiar**.
+3. En *General → Copias de seguridad* elige **«Hacer copia de seguridad de todos los datos del iPhone en este ordenador»** y pulsa **Realizar copia ahora**.
+   Si marcas *Cifrar copia local*, apunta la contraseña: SalvaChats te la pedirá.
+4. Abre SalvaChats, elige la copia (la más reciente sale arriba), marca qué guardar y pulsa **Exportar datos seleccionados**.
+
+### Android, paso a paso
+
+1. Arriba a la derecha elige **Teléfono: Android**.
+2. Conecta el móvil por USB, desbloquéalo y en la notificación del USB elige **Transferencia de archivos**.
+3. Marca qué guardar (y, si quieres, un rango de fechas) y pulsa **Exportar datos seleccionados**.
+
+## Qué se guarda y dónde
+
+**iPhone** (en tu Escritorio, carpeta `WhatsApp_iPhone`):
+
+```
+WhatsApp_iPhone\
+├── Mamá\
+│   ├── Fotos\     2025-12-21_085500_xxxx.jpg
+│   ├── Videos\
+│   ├── Audios\
+│   └── chat.txt   (la conversación en texto)
+├── Familia\ ...
+└── _base_de_datos\ChatStorage.sqlite   (copia completa de los chats)
+```
+
+**Android** (carpeta `WhatsApp_Android`):
+
+```
+WhatsApp_Android\
+├── Fotos\2026\12 - Diciembre\IMG-20261215-WA0003.jpg
+│                         └── Enviados\...   (si marcas «Incluir lo que yo envié»)
+├── Vídeos\ ...  Audios\ ...  Documentos\ ...  Stickers\ ...
+```
+
+## Privacidad
+
+- Todo ocurre **en tu PC**. SalvaChats no tiene servidores, no envía datos a ningún sitio y no necesita cuenta.
+- La contraseña de una copia cifrada solo se usa para abrirla en ese momento; no se guarda.
+- El número de serie del iPhone sale oculto hasta que pulses «Mostrar».
+
+## Limitaciones
+
+- Solo aparece lo que el móvil tiene **descargado**. Si en WhatsApp una foto antigua sale borrosa (sin descargar), no estará en la copia.
+- En **Android** no se puede separar por chat ni leer las conversaciones: WhatsApp no guarda a qué chat pertenece cada archivo y los mensajes van cifrados en el móvil.
+- Funciona en **Windows 10 y 11**.
+- Las copias de iCloud no sirven: hace falta una copia **local** en el PC.
+
+## Preguntas frecuentes
+
+<details>
+<summary><b>No aparece mi copia del iPhone</b></summary>
+
+Comprueba en Dispositivos Apple que la copia terminó. Si la guardaste en otra carpeta, usa «Elegir carpeta…» y elige la carpeta que contiene `Manifest.db`.
+</details>
+
+<details>
+<summary><b>Dice «Contraseña incorrecta»</b></summary>
+
+Es la contraseña que pusiste al marcar «Cifrar copia local» en Dispositivos Apple o iTunes, no la del iPhone ni la de tu Apple ID.
+</details>
+
+<details>
+<summary><b>No detecta mi Android</b></summary>
+
+Desbloquea el móvil, baja la barra de notificaciones y elige «Transferencia de archivos» en las opciones del USB. Si el móvil aparece como una unidad (E:, F:…), usa «Elegir carpeta…».
+</details>
+
+<details>
+<summary><b>¿Es seguro? ¿Puede borrar algo?</b></summary>
+
+No. SalvaChats solo lee la copia de seguridad y la carpeta del móvil; nunca escribe en ellas. El código está aquí para que cualquiera lo revise.
+</details>
+
+## Para desarrolladores
+
+Hecho en **Python 3 + Tkinter**, en un solo archivo: [`whatsapp_iphone.py`](whatsapp_iphone.py).
+
+```bat
+:: Instalar dependencias
+py -3 -m pip install -r requirements.txt
+
+:: Abrir la ventana
+py -3 whatsapp_iphone.py
+
+:: Uso por consola
+py -3 whatsapp_iphone.py --listar
+py -3 whatsapp_iphone.py --backup "CARPETA_DE_LA_COPIA" --out "CARPETA_DESTINO" [--password CLAVE] [--incluir Fotos,Videos,Audios,Documentos,Stickers] [--sin-chats] [--plano]
+```
+
+**Crear el `.exe`:** doble clic en [`Crear_EXE.bat`](Crear_EXE.bat). Usa PyInstaller y deja el programa en `dist\SalvaChats.exe`.
+
+**Estructura:**
+
+```
+whatsapp_iphone.py     la aplicación
+Iniciar.bat            arranque fácil (instala Python y dependencias)
+Crear_EXE.bat          genera el .exe con PyInstaller
+requirements.txt       dependencias de Python
+icono.ico / icono.png  icono de la app
+logo_salvachats.svg    logo en vectorial
+Imagenes/ios/          iconos propios con el número de versión de iOS
+libimobiledevice/      ideviceinfo.exe y sus DLL (capacidad del iPhone)
+licenses/              textos de licencia de terceros
+Manual_SalvaChats.pdf  manual de usuario
+docs/img/              imágenes de este README
+```
+
+## Créditos y componentes de terceros
+
+SalvaChats se apoya en estos proyectos libres. ¡Gracias a sus autores!
+
+| Componente | Para qué | Licencia |
+|---|---|---|
+| [Python](https://www.python.org/) y Tkinter | lenguaje e interfaz | PSF |
+| [iphone_backup_decrypt](https://github.com/jsharkey13/iphone_backup_decrypt) | abrir copias cifradas | MIT |
+| [PyCryptodome](https://www.pycryptodome.org/) | cifrado (dependencia de la anterior) | BSD / dominio público |
+| [Pillow](https://python-pillow.org/) | miniaturas de fotos | MIT-CMU |
+| [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg) | convertir notas de voz | BSD-2-Clause |
+| [FFmpeg](https://ffmpeg.org/) (incluido en el `.exe`) | decodificar audio | GPL-3.0 |
+| [pywin32](https://github.com/mhammond/pywin32) | acceso a Windows y Android (MTP) | PSF |
+| [libimobiledevice](https://libimobiledevice.org/) vía [imobiledevice-net](https://github.com/libimobiledevice-win32/imobiledevice-net) | leer la capacidad del iPhone | LGPL-2.1 |
+| [OpenSSL 1.1](https://www.openssl.org/) (DLL de libimobiledevice) | conexión segura con el iPhone | OpenSSL / SSLeay |
+| [PyInstaller](https://pyinstaller.org/) | crear el `.exe` | GPL-2.0 con excepción |
+| Fuente [Inter](https://rsms.me/inter/) (capturas, iconos de iOS y manual) | — | OFL-1.1 |
+
+Detalles y obligaciones de cada licencia en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Licencia
+
+El código de SalvaChats se publica con licencia **MIT** (ver [LICENSE](LICENSE)): puedes usarlo, copiarlo y modificarlo libremente, citando al autor.
+Los componentes de terceros mantienen sus propias licencias.
+
+---
+
+## English
+
+**SalvaChats** is a free, open-source Windows app that saves your WhatsApp photos, videos, voice notes, documents and chats from an **iPhone** (via a local Apple Devices/iTunes backup, encrypted or not) or an **Android** phone (via USB) into regular folders on your PC, sorted by chat and date. It includes a chat viewer with built-in audio playback. Everything runs locally; nothing is uploaded. The interface is in Spanish.
+
+*Not affiliated with, endorsed or sponsored by WhatsApp LLC, Meta Platforms or Apple Inc.*

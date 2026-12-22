@@ -1,0 +1,7 @@
+# Dependencias de SalvaChats (Windows, Python 3.12)
+iphone_backup_decrypt   # copias cifradas del iPhone (MIT)
+pillow                  # miniaturas en el visor (MIT-CMU)
+imageio-ffmpeg          # convierte las notas de voz .opus (BSD-2; incluye FFmpeg GPL-3.0)
+pywin32                 # Windows / Android por MTP (PSF)
+# Solo para crear el .exe:
+# pyinstaller           # GPL-2.0 con excepción (el .exe generado no queda bajo GPL)

@@ -1,0 +1,3 @@
+Herramientas libimobiledevice (ideviceinfo) para leer la capacidad del iPhone conectado.
+Origen: paquete NuGet imobiledevice-net 1.3.17 (Quamotion), https://github.com/libimobiledevice-win32/imobiledevice-net
+Licencia: LGPL 2.1 (libimobiledevice) y las de cada biblioteca incluida.

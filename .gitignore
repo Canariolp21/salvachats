@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller (el .exe se sube en "Releases", no al código)
+build/
+dist/
+*.spec
+/*.exe
+
+# Cosas locales que no son del proyecto
+antiguo/
+# capturas originales con datos de prueba; las limpias están en docs/img/
+capturas/
+Imagenes/Versiones_IOS.jpg
+*.log
+# copias comprimidas (p. ej. libimobiledevice.7z)
+*.7z
+*.zip
+*.rar
+# registro de la app y ajustes.json: pueden tener nombres de chats
+log/
+_base_de_datos/
+WhatsApp_iPhone/
+WhatsApp_Android/
+
+# DLL de libimobiledevice que ideviceinfo.exe NO usa (incluyen readline, que es GPL)
+libimobiledevice/bz2.dll
+libimobiledevice/iconv-2.dll
+libimobiledevice/idevice_id.exe
+libimobiledevice/ideviceactivation.dll
+libimobiledevice/imobiledevice-net-lighthouse.dll
+libimobiledevice/irecovery.dll
+libimobiledevice/libcurl.dll
+libimobiledevice/libusb-1.0.dll
+libimobiledevice/libusb0.dll
+libimobiledevice/libxml2.dll
+libimobiledevice/lzma.dll
+libimobiledevice/pcre.dll
+libimobiledevice/pcreposix.dll
+libimobiledevice/pthreadVC3.dll
+libimobiledevice/readline.dll
+libimobiledevice/zip.dll
+libimobiledevice/zlib1.dll
+
+# Guía privada de publicación
+SUBIR_A_GITHUB.md
+
+# Archivos para generar el manual (el PDF sí se sube)
+docs/manual/
+
+# Windows
+Thumbs.db
+desktop.ini
