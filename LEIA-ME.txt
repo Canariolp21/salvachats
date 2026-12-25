@@ -1,0 +1,69 @@
+SalvaChats - Cópia do WhatsApp do iPhone e do Android para o seu PC
+===================================================================
+
+O que faz
+---------
+Extrai de uma cópia de segurança do iPhone (feita neste PC) tudo o que é do WhatsApp
+e guarda-o em pastas normais no Ambiente de Trabalho (o real, mesmo que esteja noutra unidade):
+
+  WhatsApp_iPhone\
+     Mãe\
+        Fotos\    2025-12-21_085500_xxxx.jpg   (com a data da mensagem)
+        Videos\
+        chat.txt  (a conversa em texto)
+     Família\ ...
+     _base_de_datos\ChatStorage.sqlite   (cópia completa das conversas)
+
+As pastas de tipo e de mês têm sempre o nome em espanhol, seja qual for o idioma da app.
+Não altera nada no iPhone nem na cópia de segurança: só lê.
+
+Passo 1 - Fazer a cópia do iPhone (uma vez, ou sempre que quiser atualizar)
+---------------------------------------------------------------------------
+1. Instale os "Dispositivos Apple" (Apple Devices) a partir da Microsoft Store, ou o iTunes.
+   (Se não os tiver, a app propõe instalá-los ao abrir.)
+2. Ligue o iPhone por cabo, desbloqueie-o e toque em "Confiar".
+3. Em "Geral" > "Cópias de segurança" escolha a opção para guardar neste computador
+   a cópia de todos os dados do iPhone.
+   Se ativar a cifragem da cópia local, anote a palavra-passe: a app vai pedi-la.
+4. Inicie a cópia e espere que termine.
+
+Passo 2 - Extrair as fotos e os vídeos do WhatsApp
+--------------------------------------------------
+1. Faça duplo clique em Iniciar.bat
+   (da primeira vez descarrega os componentes, cerca de 140 MB, e demora alguns minutos;
+   se não tiver o Python, instala-o, e depois é preciso voltar a abri-lo).
+2. Escolha a cópia na lista (a mais recente aparece em cima).
+3. Se disser "Cifrada", escreva a palavra-passe.
+4. Marque o que quer guardar (por predefinição, Fotos e Vídeos) e clique em
+   "Exportar dados selecionados".
+
+Ver as conversas
+----------------
+Em "Ver conversas" pode ler as conversas, procurar mensagens, ouvir os áudios e ver
+as fotos e os vídeos sem sair da app.
+
+Idioma e modo escuro
+--------------------
+No canto superior direito: português, inglês ou espanhol, e o botão da lua.
+
+Notas
+-----
+- Só aparece o que o iPhone tem descarregado. Se no WhatsApp algumas fotos
+  antigas aparecem desfocadas (por descarregar), não estarão na cópia.
+- Se tiver o WhatsApp Business, também é incluído.
+- Crear_EXE.bat (opcional; abra antes o Iniciar.bat uma vez) gera um SalvaChats.exe (na pasta dist) que funciona sem Python.
+
+Telemóveis Android
+------------------
+No canto superior direito escolha "Android".
+1. Ligue o telemóvel por cabo USB, desbloqueie-o e, na notificação de USB,
+   escolha "Transferência de ficheiros". A app deteta-o sozinha (não é preciso cópia).
+2. Marque o que guardar, se quiser um intervalo de datas, e clique em "Exportar dados selecionados".
+É guardado assim, com o nome original do WhatsApp e a sua data:
+  WhatsApp_Android\
+     Fotos\2026\12 - Diciembre\IMG-20261215-WA0003.jpg
+     Fotos\2026\12 - Diciembre\Enviados\...   (só se marcar "Incluir o que eu enviei")
+     Vídeos\ ...   Audios\ ...   Documentos\ ...   Stickers\ ...
+- Com "Não repetir o que já foi copiado", da próxima vez só é copiado o que for novo.
+- No Android não é possível separar por conversa nem ver as conversas.
+- Se o seu telemóvel aparecer como uma unidade (E:, F:...), use "Escolher pasta...".

@@ -1,59 +1,61 @@
-# Componentes de terceros
+**English** · [Español](THIRD_PARTY_NOTICES.es.md) · [Português](THIRD_PARTY_NOTICES.pt.md)
 
-El código de SalvaChats es MIT (ver [LICENSE](LICENSE)). Este archivo recoge los componentes de otros autores que usa o incluye, su licencia y dónde está su código fuente.
+# Third-party components
 
-## 1. Incluidos en este repositorio
+The SalvaChats code is MIT (see [LICENSE](LICENSE)). This file lists the components by other authors that it uses or includes, their license and where to find their source code.
 
-### libimobiledevice (carpeta `libimobiledevice/`)
+## 1. Included in this repository
 
-`ideviceinfo.exe` y sus DLL se usan solo para leer la capacidad del iPhone conectado. SalvaChats los ejecuta como un programa aparte (no los enlaza).
+### libimobiledevice (`libimobiledevice/` folder)
 
-- Origen: paquete NuGet **imobiledevice-net 1.3.17** (Quamotion): <https://www.nuget.org/packages/imobiledevice-net/1.3.17> · <https://github.com/libimobiledevice-win32/imobiledevice-net>
-- Código fuente de las bibliotecas: <https://github.com/libimobiledevice/libimobiledevice>, <https://github.com/libimobiledevice/libplist>, <https://github.com/libimobiledevice/libusbmuxd>
+`ideviceinfo.exe` and its DLLs are only used to read the capacity of the connected iPhone. SalvaChats runs them as a separate program (it does not link to them).
 
-| Archivo | Proyecto | Licencia |
+- Origin: NuGet package **imobiledevice-net 1.3.17** (Quamotion): <https://www.nuget.org/packages/imobiledevice-net/1.3.17> · <https://github.com/libimobiledevice-win32/imobiledevice-net>
+- Source code of the libraries: <https://github.com/libimobiledevice/libimobiledevice>, <https://github.com/libimobiledevice/libplist>, <https://github.com/libimobiledevice/libusbmuxd>
+
+| File | Project | License |
 |---|---|---|
-| `ideviceinfo.exe`, `imobiledevice.dll` | libimobiledevice | LGPL-2.1 ([texto](licenses/LGPL-2.1.txt)) |
+| `ideviceinfo.exe`, `imobiledevice.dll` | libimobiledevice | LGPL-2.1 ([text](licenses/LGPL-2.1.txt)) |
 | `plist.dll` | libplist | LGPL-2.1 |
 | `usbmuxd.dll` | libusbmuxd | LGPL-2.1 |
-| `getopt.dll` | getopt para Windows (incluido en imobiledevice-net) | ver el paquete de origen |
-| `libcrypto-1_1-x64.dll`, `libssl-1_1-x64.dll` | OpenSSL 1.1 | OpenSSL / SSLeay ([texto](licenses/OpenSSL-1.1.txt)) |
-| `vcruntime140.dll` | Microsoft Visual C++ Runtime | redistribuible de Microsoft |
+| `getopt.dll` | getopt for Windows (included in imobiledevice-net) | see the original package |
+| `libcrypto-1_1-x64.dll`, `libssl-1_1-x64.dll` | OpenSSL 1.1 | OpenSSL / SSLeay ([text](licenses/OpenSSL-1.1.txt)) |
+| `vcruntime140.dll` | Microsoft Visual C++ Runtime | Microsoft redistributable |
 
-**LGPL-2.1:** puedes sustituir estas DLL por otra versión compatible de libimobiledevice; SalvaChats seguirá funcionando porque solo llama a `ideviceinfo.exe`. El código fuente de la versión usada está en los enlaces de arriba.
+**LGPL-2.1:** you may replace these DLLs with another compatible version of libimobiledevice; SalvaChats will keep working because it only calls `ideviceinfo.exe`. The source code of the version used is in the links above.
 
 **OpenSSL:** *This product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit (http://www.openssl.org/). This product includes cryptographic software written by Eric Young (eay@cryptsoft.com).*
 
-## 2. Dependencias de Python (se instalan con pip, no están en el repositorio)
+## 2. Python dependencies (installed with pip, not in the repository)
 
-| Paquete | Uso | Licencia | Código |
+| Package | Used for | License | Source |
 |---|---|---|---|
-| iphone_backup_decrypt | abrir copias cifradas | MIT (© James Sharkey) | <https://github.com/jsharkey13/iphone_backup_decrypt> |
-| pycryptodome | cifrado (dependencia) | BSD-2-Clause / Unlicense | <https://github.com/Legrandin/pycryptodome> |
-| Pillow | miniaturas | MIT-CMU | <https://github.com/python-pillow/Pillow> |
-| imageio-ffmpeg | lanza FFmpeg para convertir audios | BSD-2-Clause | <https://github.com/imageio/imageio-ffmpeg> |
+| iphone_backup_decrypt | opening encrypted backups | MIT (© James Sharkey) | <https://github.com/jsharkey13/iphone_backup_decrypt> |
+| pycryptodome | encryption (dependency) | BSD-2-Clause / Unlicense | <https://github.com/Legrandin/pycryptodome> |
+| PySide6 (Qt for Python) and shiboken6 | interface, sound and video | LGPL-3.0 ([text](licenses/LGPL-3.0.txt)) | <https://code.qt.io/cgit/pyside/pyside-setup.git/> |
+| Qt 6 (inside PySide6) | interface, sound and video | LGPL-3.0 | <https://download.qt.io/official_releases/qt/> |
+| FFmpeg (libraries inside PySide6) | reading audio and video | LGPL-2.1 or later ([text](licenses/LGPL-2.1.txt)) | <https://github.com/FFmpeg/FFmpeg> |
 | pywin32 | Windows / MTP | PSF | <https://github.com/mhammond/pywin32> |
-| PyInstaller (solo para crear el .exe) | empaquetar | GPL-2.0 con excepción del bootloader | <https://github.com/pyinstaller/pyinstaller> |
-| Python + Tkinter (Tcl/Tk) | lenguaje e interfaz | PSF / licencia Tcl/Tk (BSD) | <https://www.python.org/> |
+| PyInstaller (only to build the .exe) | packaging | GPL-2.0 with bootloader exception | <https://github.com/pyinstaller/pyinstaller> |
+| Python | language | PSF | <https://www.python.org/> |
 
-## 3. Incluidos solo en el `.exe` de Releases
+## 3. Included only in the `.exe` in Releases
 
-El `.exe` hecho con PyInstaller lleva dentro Python, Tkinter, los paquetes de arriba, la carpeta `libimobiledevice/` y **FFmpeg**.
+The `.exe` built with PyInstaller contains Python, the packages above (except PyInstaller, of which it only carries the bootloader) and the `libimobiledevice/` folder. While it opens, PyInstaller shows the loading image with Tcl/Tk (Tcl/Tk license, BSD-style: <https://www.tcl-lang.org/software/tcltk/license.html>).
 
-### FFmpeg
+### Qt, PySide6 and FFmpeg (LGPL)
 
-- Viene dentro de `imageio-ffmpeg` (archivo `ffmpeg-win-x86_64-v9.0.2.exe` en la versión 0.8.2). SalvaChats lo ejecuta como un programa aparte para convertir las notas de voz `.opus` a WAV.
-- Esa compilación está hecha con `--enable-gpl --enable-version3`, así que su licencia es **GPL-3.0** ([texto](licenses/GPL-3.0.txt)).
-- Código fuente de FFmpeg: <https://ffmpeg.org/download.html#get-sources> · <https://github.com/FFmpeg/FFmpeg>. Script de compilación de imageio-ffmpeg: <https://github.com/imageio/imageio-ffmpeg>.
-- FFmpeg es un programa independiente: su licencia GPL no se extiende al código de SalvaChats.
+- SalvaChats uses unmodified Qt and PySide6 under the **LGPL-3.0** ([text](licenses/LGPL-3.0.txt), which builds on the [GPL-3.0](licenses/GPL-3.0.txt)). Qt is a trademark of The Qt Company Ltd.
+- The FFmpeg libraries shipped with Qt are distributed under the **LGPL-2.1 or later**. Information from Qt: <https://doc.qt.io/qt-6/qtmultimedia-attribution-ffmpeg.html>.
+- **You may replace these libraries with another version:** install the one you want in `.venv` and run `Iniciar.bat`, or build your own `.exe` with `Crear_EXE.bat`. All the SalvaChats code you need is in this repository.
 
-## 4. Recursos gráficos
+## 4. Graphics
 
-- Icono y logo de SalvaChats (`icono.*`, `logo_salvachats.svg`): propios del proyecto, MIT.
-- Dibujos de los iPhone y fondos de pantalla de la ficha: dibujados por código, propios del proyecto.
-- Iconos de versión de iOS (`Imagenes/ios/`): dibujos propios del proyecto (un escudo con el número de versión), MIT. No usan imágenes ni logotipos de Apple.
-- Fuente Inter (en las imágenes de `docs/img/`, los números de los iconos de `Imagenes/ios/` y `Manual_SalvaChats.pdf`): SIL Open Font License 1.1, <https://rsms.me/inter/>.
+- SalvaChats icon and logo (`icono.*`, `logo_salvachats.svg`): made for this project, MIT.
+- iPhone drawings and wallpapers on the card: drawn by code, made for this project.
+- iOS version icons (`Imagenes/ios/`): drawings made for this project (a shield with the version number), MIT. They use no Apple images or logos.
+- Inter font (in the images in `docs/img/`, the numbers on the icons in `Imagenes/ios/` and the PDF manuals): SIL Open Font License 1.1, <https://rsms.me/inter/>.
 
-## Marcas
+## Trademarks
 
-WhatsApp es una marca de WhatsApp LLC / Meta Platforms, Inc. iPhone, iOS e iTunes son marcas de Apple Inc. Android es una marca de Google LLC. SalvaChats no está afiliado a ninguna de estas empresas.
+WhatsApp is a trademark of WhatsApp LLC / Meta Platforms, Inc. iPhone, iOS and iTunes are trademarks of Apple Inc. Android is a trademark of Google LLC. SalvaChats is not affiliated with any of these companies.

@@ -19,7 +19,7 @@ No modifica nada en el iPhone ni en la copia de seguridad: solo lee.
 Paso 1 - Hacer la copia del iPhone (una vez, o cada vez que quieras actualizar)
 -------------------------------------------------------------------------------
 1. Instala "Dispositivos Apple" (Apple Devices) desde la Microsoft Store, o iTunes.
-   (En la app, el botón "Cómo crear una copia del iPhone" te lleva a la Store.)
+   (Si no lo tienes, la app te ofrece instalarlo al abrirse.)
 2. Conecta el iPhone por cable, desbloquéalo y pulsa "Confiar".
 3. En "General" > "Copias de seguridad" elige
    "Hacer copia de seguridad de todos los datos del iPhone en este ordenador".
@@ -29,22 +29,32 @@ Paso 1 - Hacer la copia del iPhone (una vez, o cada vez que quieras actualizar)
 Paso 2 - Sacar las fotos y vídeos de WhatsApp
 ---------------------------------------------
 1. Haz doble clic en Iniciar.bat
-   (la primera vez instala Python si no lo tienes; luego vuelve a abrirlo).
+   (la primera vez descarga los componentes, unos 140 MB, y tarda unos minutos;
+   si no tienes Python lo instala, y entonces hay que volver a abrirlo).
 2. Elige la copia en la lista (sale la más reciente arriba).
-3. Si dice "Cifrada: Sí", escribe la contraseña.
+3. Si pone "Cifrada", escribe la contraseña.
 4. Marca lo que quieras guardar (por defecto Fotos y Vídeos) y pulsa
    "Exportar datos seleccionados".
+
+Ver las conversaciones
+----------------------
+En "Ver conversaciones" puedes leer los chats, buscar mensajes, oír los audios y ver
+las fotos y los vídeos sin salir de la app.
+
+Idioma y modo oscuro
+--------------------
+Arriba a la derecha: español, inglés o portugués, y el botón de la luna.
 
 Notas
 -----
 - Solo aparece lo que el iPhone tiene descargado. Si en WhatsApp algunas fotos
   antiguas salen borrosas (sin descargar), no estarán en la copia.
 - Si tienes WhatsApp Business también se incluye.
-- Crear_EXE.bat (opcional) genera un SalvaChats.exe (en la carpeta dist) que funciona sin Python.
+- Crear_EXE.bat (opcional; abre antes Iniciar.bat una vez) genera un SalvaChats.exe (en la carpeta dist) que funciona sin Python.
 
 Móviles Android
 ---------------
-Arriba a la derecha elige "Teléfono: Android".
+Arriba a la derecha elige "Android".
 1. Conecta el móvil por cable USB, desbloquéalo y, en la notificación del USB,
    elige "Transferencia de archivos". La app lo detecta sola (no hace falta copia).
 2. Marca qué guardar, si quieres un rango de fechas, y pulsa "Exportar datos seleccionados".

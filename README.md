@@ -1,255 +1,276 @@
 <p align="center">
-  <img src="docs/img/banner.png" alt="SalvaChats: backup de WhatsApp de iPhone y Android a tu PC" width="100%">
+  <b>English</b> &nbsp;·&nbsp; <a href="README.es.md">Español</a> &nbsp;·&nbsp; <a href="README.pt.md">Português</a>
+</p>
+
+<p align="center">
+  <img src="docs/img/en/banner.png" alt="SalvaChats: WhatsApp backup from iPhone and Android to your PC" width="100%">
 </p>
 
 <p align="center">
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0B5F73?logo=windows&logoColor=white">
-  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-14A3A8?logo=python&logoColor=white">
-  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-17714B">
-  <img alt="100 % local" src="https://img.shields.io/badge/datos-100%25%20local-555">
+  <img alt="Python 3" src="https://img.shields.io/badge/Python-3-14A3A8?logo=python&logoColor=white">
+  <img alt="English, Spanish and Portuguese" src="https://img.shields.io/badge/languages-EN%20%7C%20ES%20%7C%20PT-2B62A8">
+  <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-17714B">
+  <img alt="100% local" src="https://img.shields.io/badge/data-100%25%20local-555">
 </p>
 
 <p align="center">
-  <b>Guarda las fotos, vídeos, audios, documentos y conversaciones de WhatsApp en carpetas normales de tu PC.</b><br>
-  Sin subir nada a Internet, sin tocar el móvil y sin pagar nada.
+  <b>Save your WhatsApp photos, videos, voice notes, documents and chats in regular folders on your PC.</b><br>
+  Nothing is uploaded, nothing on your phone is changed, and it is free.
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇️ Descargar SalvaChats para Windows</b></a>
-  &nbsp;·&nbsp; <a href="#cómo-se-usa">Cómo se usa</a>
-  &nbsp;·&nbsp; <a href="Manual_SalvaChats.pdf">Manual en PDF</a>
-  &nbsp;·&nbsp; <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+  <a href="../../releases/latest"><b>⬇️ Download SalvaChats for Windows</b></a>
+  &nbsp;·&nbsp; <a href="#how-to-use-it">How to use it</a>
+  &nbsp;·&nbsp; <a href="Manual_SalvaChats_EN.pdf">PDF manual</a>
+  &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
+  &nbsp;·&nbsp; <a href="#faq">FAQ</a>
 </p>
 
 > [!NOTE]
-> SalvaChats es un proyecto independiente. **No está afiliado, patrocinado ni aprobado por WhatsApp LLC, Meta Platforms ni Apple Inc.** «WhatsApp», «iPhone» e «iOS» son marcas de sus respectivos dueños y aquí solo se usan para explicar con qué funciona la app.
+> SalvaChats is an independent project. **It is not affiliated with, sponsored or endorsed by WhatsApp LLC, Meta Platforms or Apple Inc.** “WhatsApp”, “iPhone” and “iOS” are trademarks of their respective owners and are used here only to explain what the app works with.
 
 ---
 
-## Índice
+## Contents
 
-- [¿Qué es SalvaChats?](#qué-es-salvachats)
-- [Capturas](#capturas)
-- [Qué puede hacer](#qué-puede-hacer)
-- [Cómo se usa](#cómo-se-usa)
-- [Qué se guarda y dónde](#qué-se-guarda-y-dónde)
-- [Privacidad](#privacidad)
-- [Limitaciones](#limitaciones)
-- [Preguntas frecuentes](#preguntas-frecuentes)
-- [Para desarrolladores](#para-desarrolladores)
-- [Créditos y componentes de terceros](#créditos-y-componentes-de-terceros)
-- [Licencia](#licencia)
-- [English](#english)
+- [What is SalvaChats?](#what-is-salvachats)
+- [Screenshots](#screenshots)
+- [What it can do](#what-it-can-do)
+- [How to use it](#how-to-use-it)
+- [What is saved and where](#what-is-saved-and-where)
+- [Privacy](#privacy)
+- [Limitations](#limitations)
+- [FAQ](#faq)
+- [For developers](#for-developers)
+- [Credits and third-party components](#credits-and-third-party-components)
+- [License](#license)
 
-## ¿Qué es SalvaChats?
+## What is SalvaChats?
 
-WhatsApp no tiene un botón para bajar todas tus fotos y chats al ordenador. SalvaChats lo hace por ti:
+WhatsApp has no button to download all your photos and chats to your computer. SalvaChats does it for you:
 
-- **iPhone:** lee la copia de seguridad que haces en tu PC con *Dispositivos Apple* (o iTunes) y saca todo lo de WhatsApp, **ordenado por chat** y con la **fecha real** de cada mensaje en el nombre del archivo.
-- **Android:** conectas el móvil por cable y copia la carpeta de WhatsApp a tu PC, ordenada por tipo, año y mes.
+- **iPhone:** it reads the backup you make on your PC with *Apple Devices* (or iTunes) and extracts everything from WhatsApp, **sorted by chat** and with the **real date** of each message in the file name.
+- **Android:** connect the phone with a cable and it copies the WhatsApp folder to your PC, sorted by type, year and month.
 
-Además puedes **leer tus conversaciones** dentro de la app, como en el móvil, con fotos, vídeos y notas de voz que suenan sin salir de la ventana.
+You can also **read your iPhone chats** inside the app, just like on the phone, with photos, videos and voice notes that play without leaving the window.
 
-## Capturas
+## Screenshots
 
 <p align="center">
-  <img src="docs/img/01_principal.png" alt="Pantalla principal: elegir la copia del iPhone y qué guardar" width="85%">
-  <br><sub>Pantalla principal: eliges la copia, marcas qué quieres guardar y pulsas un botón.</sub>
+  <img src="docs/img/en/01_principal.png" alt="Main screen: choose the iPhone backup and what to save" width="85%">
+  <br><sub>Main screen: choose the backup, select what to save and click one button.</sub>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/img/03_ver_conversaciones.png" alt="Visor de conversaciones"><br><sub><b>Ver conversaciones:</b> buscador, burbujas, miniaturas y audios que suenan dentro.</sub></td>
-    <td width="50%"><img src="docs/img/02_varias_copias.png" alt="Varias copias de distintos iPhone"><br><sub><b>Varias copias:</b> detecta todas las copias del PC y te dice modelo, versión de iOS y fecha.</sub></td>
+    <td width="50%"><img src="docs/img/en/03_ver_conversaciones.png" alt="Chat viewer"><br><sub><b>View chats:</b> search, photos, and videos and voice notes that play inside the chat.</sub></td>
+    <td width="50%"><img src="docs/img/en/02_varias_copias.png" alt="Several backups from different iPhones"><br><sub><b>Several backups:</b> it finds every backup on the PC and shows the model, iOS version and date.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/img/04_android.png" alt="Modo Android"><br><sub><b>Android:</b> por cable USB, con rango de fechas y sin repetir lo ya copiado.</sub></td>
-    <td><img src="docs/img/05_terminado.png" alt="Copia terminada"><br><sub><b>¡Listo!</b> Te dice cuánto ha guardado y te abre la carpeta.</sub></td>
+    <td><img src="docs/img/en/04_android.png" alt="Android mode"><br><sub><b>Android:</b> over USB, with a date range and without copying the same file twice.</sub></td>
+    <td><img src="docs/img/en/05_terminado.png" alt="Copy finished"><br><sub><b>Done!</b> It tells you how much was saved and opens the folder for you.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/img/06_ayuda.png" alt="Ayuda integrada"><br><sub><b>Ayuda integrada</b> (tecla F1) con los problemas más frecuentes.</sub></td>
-    <td><img src="docs/img/07_modelos.png" alt="Ficha del iPhone"><br><sub><b>Ficha del iPhone:</b> modelo, iOS, capacidad y nº de serie (oculto hasta que pulses «Mostrar»).</sub></td>
+    <td><img src="docs/img/en/06_ayuda.png" alt="Built-in help"><br><sub><b>Built-in help</b> (F1 key) with the most common problems.</sub></td>
+    <td><img src="docs/img/en/07_modelos.png" alt="iPhone card"><br><sub><b>iPhone card:</b> model, iOS version, capacity and serial number (hidden until you click “Show”).</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/en/08_modo_oscuro.png" alt="Dark mode"><br><sub><b>Dark mode</b>, one click away.</sub></td>
+    <td><img src="docs/img/en/09_otro_idioma.png" alt="The app in Portuguese"><br><sub><b>Three languages:</b> English, Spanish and Portuguese.</sub></td>
   </tr>
 </table>
 
-## Qué puede hacer
+## What it can do
 
 | | iPhone | Android |
 |---|:---:|:---:|
-| Fotos, vídeos, audios, documentos y stickers | ✅ | ✅ |
-| Una carpeta por cada chat | ✅ | — |
-| Fecha del mensaje en el nombre del archivo | ✅ | ✅ (la original de WhatsApp) |
-| Conversaciones en texto (`chat.txt`) | ✅ | — |
-| Ver los chats dentro de la app, con audios | ✅ | — |
-| Exportar un solo chat | ✅ | — |
-| Copias cifradas (con tu contraseña) | ✅ | no hace falta |
+| Photos, videos, audio, documents and stickers | ✅ | ✅ |
+| One folder per chat | ✅ | — |
+| Message date in the file name | ✅ | ✅ (WhatsApp's original name) |
+| Chats as text (`chat.txt`) | ✅ | — |
+| View chats inside the app, with videos and voice notes | ✅ | — |
+| Export a single chat | ✅ | — |
+| Encrypted backups (with your password) | ✅ | not needed |
 | WhatsApp Business | ✅ | ✅ |
-| Rango de fechas y «no repetir lo ya copiado» | — | ✅ |
-| Separar lo que enviaste tú | — | ✅ |
+| Date range and “Skip files already copied” | — | ✅ |
+| Separate what you sent | — | ✅ |
 
-Y también:
+It also:
 
-- Detecta si te falta *Dispositivos Apple* y te ofrece instalarlo desde la Microsoft Store.
-- Muestra la capacidad del iPhone si está conectado por cable.
-- Guarda en tu Escritorio real, aunque lo tengas movido a otra unidad.
-- **Solo lee.** No cambia nada en el móvil ni en la copia de seguridad.
+- Is available in **English, Spanish and Portuguese**, with **light and dark mode**.
+- Searches your messages and opens the chat at the one you choose.
+- Stays light with very long chats: it only loads what you are looking at.
+- Detects whether *Apple Devices* is missing and offers to install it from the Microsoft Store.
+- Shows the iPhone's capacity when it is connected by cable.
+- Saves to your real Desktop, even if you moved it to another drive.
+- **Only reads.** It changes nothing on the phone or in the backup.
 
-## Cómo se usa
+## How to use it
 
-> 📘 ¿Prefieres una guía completa con capturas? Está todo en el [**manual de usuario (PDF)**](Manual_SalvaChats.pdf).
+> 📘 There is also a full [**user manual (PDF)**](Manual_SalvaChats_EN.pdf) with screenshots. Also available in [Spanish](Manual_SalvaChats.pdf) and [Portuguese](Manual_SalvaChats_PT.pdf).
 
-### Opción A: el programa ya hecho (recomendado)
+### Option A: the ready-made program (recommended)
 
-1. Descarga `SalvaChats.exe` desde [Releases](../../releases/latest).
-2. Haz doble clic. No hace falta instalar nada más.
+1. Download `SalvaChats.exe` from [Releases](../../releases/latest).
+2. Double-click it. There is nothing else to install.
 
-> Windows puede avisar con «Windows protegió su PC» porque el programa no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
+> Windows may say “Windows protected your PC” because the program is not signed. Click **More info → Run anyway**.
 
-### Opción B: desde el código (con Python)
+The app starts in your Windows language. You can change it at the top right.
 
-1. Descarga el proyecto (botón verde **Code → Download ZIP**) y descomprímelo.
-2. Doble clic en **`Iniciar.bat`**. La primera vez instala Python y lo que falta; luego vuelve a abrirlo.
+### Option B: from the source code (with Python)
 
-### iPhone, paso a paso
+1. Download the project (green button **Code → Download ZIP**) and unzip it.
+2. Double-click **`Iniciar.bat`** (“Start”). The first time, it downloads the components (about 140 MB). If you don't have Python, it installs it and you have to open the file again.
 
-1. Instala **Dispositivos Apple** desde la Microsoft Store (o iTunes).
-2. Conecta el iPhone por cable, desbloquéalo y pulsa **Confiar**.
-3. En *General → Copias de seguridad* elige **«Hacer copia de seguridad de todos los datos del iPhone en este ordenador»** y pulsa **Realizar copia ahora**.
-   Si marcas *Cifrar copia local*, apunta la contraseña: SalvaChats te la pedirá.
-4. Abre SalvaChats, elige la copia (la más reciente sale arriba), marca qué guardar y pulsa **Exportar datos seleccionados**.
+### iPhone, step by step
 
-### Android, paso a paso
+1. Install **Apple Devices** from the Microsoft Store (or iTunes).
+2. Connect the iPhone with a cable, unlock it and tap **Trust**.
+3. In *General → Backups*, choose **“Back up all of the data on your iPhone to this computer”** and click **Back Up Now**.
+   If you turn on *Encrypt local backup*, write down the password: SalvaChats will ask for it.
+4. Open SalvaChats, choose the backup (the latest one is at the top), select what to save and click **Export selected data**.
 
-1. Arriba a la derecha elige **Teléfono: Android**.
-2. Conecta el móvil por USB, desbloquéalo y en la notificación del USB elige **Transferencia de archivos**.
-3. Marca qué guardar (y, si quieres, un rango de fechas) y pulsa **Exportar datos seleccionados**.
+### Android, step by step
 
-## Qué se guarda y dónde
+1. At the top right, choose **Android**.
+2. Connect the phone by USB, unlock it and, in the USB notification, choose **File transfer**.
+3. Select what to save (and a date range, if you like) and click **Export selected data**.
 
-**iPhone** (en tu Escritorio, carpeta `WhatsApp_iPhone`):
+## What is saved and where
+
+The type and month folders always have Spanish names, whatever language the app is in. That way, changing the language never splits your files across two sets of folders: `Fotos` = photos, `Videos` / `Vídeos` = videos, `Audios` = audio, `Documentos` = documents, `Enviados` = sent.
+
+**iPhone** (on your Desktop, folder `WhatsApp_iPhone`):
 
 ```
 WhatsApp_iPhone\
-├── Mamá\
-│   ├── Fotos\     2025-12-21_085500_xxxx.jpg
+├── Mum\
+│   ├── Fotos\     2026-12-19_085500_xxxx.jpg
 │   ├── Videos\
 │   ├── Audios\
-│   └── chat.txt   (la conversación en texto)
-├── Familia\ ...
-└── _base_de_datos\ChatStorage.sqlite   (copia completa de los chats)
+│   └── chat.txt   (the chat as text)
+├── Family\ ...
+└── _base_de_datos\ChatStorage.sqlite   (full copy of the chat database)
 ```
 
-**Android** (carpeta `WhatsApp_Android`):
+**Android** (folder `WhatsApp_Android`):
 
 ```
 WhatsApp_Android\
 ├── Fotos\2026\12 - Diciembre\IMG-20261215-WA0003.jpg
-│                         └── Enviados\...   (si marcas «Incluir lo que yo envié»)
+│                         └── Enviados\...   (if you select “Include what I sent”)
 ├── Vídeos\ ...  Audios\ ...  Documentos\ ...  Stickers\ ...
 ```
 
-## Privacidad
+## Privacy
 
-- Todo ocurre **en tu PC**. SalvaChats no tiene servidores, no envía datos a ningún sitio y no necesita cuenta.
-- La contraseña de una copia cifrada solo se usa para abrirla en ese momento; no se guarda.
-- El número de serie del iPhone sale oculto hasta que pulses «Mostrar».
+- Everything happens **on your PC**. SalvaChats has no servers, sends no data anywhere and needs no account.
+- The password of an encrypted backup is only used to open it at that moment; it is not saved.
+- The iPhone serial number stays hidden until you click “Show”.
 
-## Limitaciones
+## Limitations
 
-- Solo aparece lo que el móvil tiene **descargado**. Si en WhatsApp una foto antigua sale borrosa (sin descargar), no estará en la copia.
-- En **Android** no se puede separar por chat ni leer las conversaciones: WhatsApp no guarda a qué chat pertenece cada archivo y los mensajes van cifrados en el móvil.
-- Funciona en **Windows 10 y 11**.
-- Las copias de iCloud no sirven: hace falta una copia **local** en el PC.
+- Only what the phone has **downloaded** is included. If an old photo looks blurry in WhatsApp (not downloaded), it will not be in the backup.
+- On **Android**, files cannot be separated by chat and chats cannot be read: WhatsApp does not record which chat each file belongs to, and messages are encrypted on the phone.
+- It runs on **Windows 10 and 11**.
+- iCloud backups do not work: you need a **local** backup on the PC.
 
-## Preguntas frecuentes
+## FAQ
 
 <details>
-<summary><b>No aparece mi copia del iPhone</b></summary>
+<summary><b>My iPhone backup does not show up</b></summary>
 
-Comprueba en Dispositivos Apple que la copia terminó. Si la guardaste en otra carpeta, usa «Elegir carpeta…» y elige la carpeta que contiene `Manifest.db`.
+Check in Apple Devices that the backup finished. If you saved it in another folder, use “Choose folder…” and pick the folder that contains `Manifest.db`.
 </details>
 
 <details>
-<summary><b>Dice «Contraseña incorrecta»</b></summary>
+<summary><b>It says “Wrong password”</b></summary>
 
-Es la contraseña que pusiste al marcar «Cifrar copia local» en Dispositivos Apple o iTunes, no la del iPhone ni la de tu Apple ID.
+It is the password you set when you turned on “Encrypt local backup” in Apple Devices or iTunes, not the iPhone passcode or your Apple ID password.
 </details>
 
 <details>
-<summary><b>No detecta mi Android</b></summary>
+<summary><b>It does not detect my Android phone</b></summary>
 
-Desbloquea el móvil, baja la barra de notificaciones y elige «Transferencia de archivos» en las opciones del USB. Si el móvil aparece como una unidad (E:, F:…), usa «Elegir carpeta…».
+Unlock the phone, pull down the notification bar and choose “File transfer” in the USB options. If the phone shows up as a drive (E:, F:…), use “Choose folder…”.
 </details>
 
 <details>
-<summary><b>¿Es seguro? ¿Puede borrar algo?</b></summary>
+<summary><b>Is it safe? Can it delete anything?</b></summary>
 
-No. SalvaChats solo lee la copia de seguridad y la carpeta del móvil; nunca escribe en ellas. El código está aquí para que cualquiera lo revise.
+It is safe and deletes nothing. SalvaChats only reads the backup and the phone's folder; it never writes to them. The code is here for anyone to review.
 </details>
 
-## Para desarrolladores
+## For developers
 
-Hecho en **Python 3 + Tkinter**, en un solo archivo: [`whatsapp_iphone.py`](whatsapp_iphone.py).
+Built with **Python 3 + PySide6 (Qt)**. The entry point is [`salvachats.py`](salvachats.py). The code and its comments are in Spanish.
 
 ```bat
-:: Instalar dependencias
-py -3 -m pip install -r requirements.txt
+:: Install the dependencies (this is what Iniciar.bat does)
+py -3 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
 
-:: Abrir la ventana
-py -3 whatsapp_iphone.py
+:: Open the window
+.venv\Scripts\python salvachats.py
 
-:: Uso por consola
-py -3 whatsapp_iphone.py --listar
-py -3 whatsapp_iphone.py --backup "CARPETA_DE_LA_COPIA" --out "CARPETA_DESTINO" [--password CLAVE] [--incluir Fotos,Videos,Audios,Documentos,Stickers] [--sin-chats] [--plano]
+:: Command line
+.venv\Scripts\python salvachats.py --listar
+.venv\Scripts\python salvachats.py --backup "BACKUP_FOLDER" --out "OUTPUT_FOLDER" [--password PASSWORD] [--incluir Fotos,Videos,Audios,Documentos,Stickers] [--sin-chats] [--plano]
 ```
 
-**Crear el `.exe`:** doble clic en [`Crear_EXE.bat`](Crear_EXE.bat). Usa PyInstaller y deja el programa en `dist\SalvaChats.exe`.
+**Build the `.exe`:** double-click [`Crear_EXE.bat`](Crear_EXE.bat) after opening `Iniciar.bat` once. It uses PyInstaller and leaves the program in `dist\SalvaChats.exe`.
 
-**Estructura:**
+**Translate:** the Spanish texts are the keys in `idiomas/en.json` and `idiomas/pt.json`. After changing a text, run `comprobar_idiomas.py`.
+
+**Structure:**
 
 ```
-whatsapp_iphone.py     la aplicación
-Iniciar.bat            arranque fácil (instala Python y dependencias)
-Crear_EXE.bat          genera el .exe con PyInstaller
-requirements.txt       dependencias de Python
-icono.ico / icono.png  icono de la app
-logo_salvachats.svg    logo en vectorial
-Imagenes/ios/          iconos propios con el número de versión de iOS
-libimobiledevice/      ideviceinfo.exe y sus DLL (capacidad del iPhone)
-licenses/              textos de licencia de terceros
-Manual_SalvaChats.pdf  manual de usuario
-docs/img/              imágenes de este README
+salvachats.py          startup, main window and command line
+motor.py               reading backups, exporting and Android (no interface)
+nucleo.py              app state and background tasks
+base.py                light and dark theme, icons and shared widgets
+pantallas.py           export, progress and help
+visor.py               chat viewer
+diagnostico.py         diagnostics window (Ctrl+Shift+W)
+textos_ayuda.py        help texts
+idioma.py, idiomas/    translations (English and Portuguese)
+comprobar_idiomas.py   warns if a translation is missing
+Iniciar.bat            easy start (prepares .venv with the dependencies)
+Crear_EXE.bat          builds the .exe with PyInstaller
+requirements.txt       Python dependencies
+icono.ico / icono.png  app icon
+logo_salvachats.svg    vector logo
+Imagenes/ios/          our own icons with the iOS version number
+libimobiledevice/      ideviceinfo.exe and its DLLs (iPhone capacity)
+licenses/              third-party license texts
+Manual_SalvaChats*.pdf user manual (_EN English, _PT Portuguese, no suffix Spanish)
+READ_ME.txt            short instructions (LEEME.txt in Spanish, LEIA-ME.txt in Portuguese)
+CHANGELOG.md           changes in each version
+docs/img/              images for these READMEs, by language
 ```
 
-## Créditos y componentes de terceros
+## Credits and third-party components
 
-SalvaChats se apoya en estos proyectos libres. ¡Gracias a sus autores!
+SalvaChats relies on these free projects. Thanks to their authors!
 
-| Componente | Para qué | Licencia |
+| Component | Used for | License |
 |---|---|---|
-| [Python](https://www.python.org/) y Tkinter | lenguaje e interfaz | PSF |
-| [iphone_backup_decrypt](https://github.com/jsharkey13/iphone_backup_decrypt) | abrir copias cifradas | MIT |
-| [PyCryptodome](https://www.pycryptodome.org/) | cifrado (dependencia de la anterior) | BSD / dominio público |
-| [Pillow](https://python-pillow.org/) | miniaturas de fotos | MIT-CMU |
-| [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg) | convertir notas de voz | BSD-2-Clause |
-| [FFmpeg](https://ffmpeg.org/) (incluido en el `.exe`) | decodificar audio | GPL-3.0 |
-| [pywin32](https://github.com/mhammond/pywin32) | acceso a Windows y Android (MTP) | PSF |
-| [libimobiledevice](https://libimobiledevice.org/) vía [imobiledevice-net](https://github.com/libimobiledevice-win32/imobiledevice-net) | leer la capacidad del iPhone | LGPL-2.1 |
-| [OpenSSL 1.1](https://www.openssl.org/) (DLL de libimobiledevice) | conexión segura con el iPhone | OpenSSL / SSLeay |
-| [PyInstaller](https://pyinstaller.org/) | crear el `.exe` | GPL-2.0 con excepción |
-| Fuente [Inter](https://rsms.me/inter/) (capturas, iconos de iOS y manual) | — | OFL-1.1 |
+| [Python](https://www.python.org/) | language | PSF |
+| [Qt](https://www.qt.io/) and [PySide6](https://doc.qt.io/qtforpython-6/) | interface, sound and video | LGPL-3.0 |
+| [iphone_backup_decrypt](https://github.com/jsharkey13/iphone_backup_decrypt) | opening encrypted backups | MIT |
+| [PyCryptodome](https://www.pycryptodome.org/) | encryption (dependency of the above) | BSD / public domain |
+| [FFmpeg](https://ffmpeg.org/) (libraries included in Qt) | reading audio and video | LGPL-2.1 or later |
+| [pywin32](https://github.com/mhammond/pywin32) | access to Windows and Android (MTP) | PSF |
+| [libimobiledevice](https://libimobiledevice.org/) via [imobiledevice-net](https://github.com/libimobiledevice-win32/imobiledevice-net) | reading the iPhone's capacity | LGPL-2.1 |
+| [OpenSSL 1.1](https://www.openssl.org/) (libimobiledevice DLLs) | secure connection to the iPhone | OpenSSL / SSLeay |
+| [PyInstaller](https://pyinstaller.org/) | building the `.exe` | GPL-2.0 with exception |
+| [Inter](https://rsms.me/inter/) font (screenshots, iOS icons and manual) | — | OFL-1.1 |
 
-Detalles y obligaciones de cada licencia en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Details and obligations of each license are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Licencia
+## License
 
-El código de SalvaChats se publica con licencia **MIT** (ver [LICENSE](LICENSE)): puedes usarlo, copiarlo y modificarlo libremente, citando al autor.
-Los componentes de terceros mantienen sus propias licencias.
-
----
-
-## English
-
-**SalvaChats** is a free, open-source Windows app that saves your WhatsApp photos, videos, voice notes, documents and chats from an **iPhone** (via a local Apple Devices/iTunes backup, encrypted or not) or an **Android** phone (via USB) into regular folders on your PC, sorted by chat and date. It includes a chat viewer with built-in audio playback. Everything runs locally; nothing is uploaded. The interface is in Spanish.
-
-*Not affiliated with, endorsed or sponsored by WhatsApp LLC, Meta Platforms or Apple Inc.*
+The SalvaChats code is released under the **MIT** license (see [LICENSE](LICENSE)): you may use, copy and modify it freely, giving credit to the author.
+Third-party components keep their own licenses.

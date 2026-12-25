@@ -15,6 +15,7 @@ antiguo/
 # capturas originales con datos de prueba; las limpias están en docs/img/
 capturas/
 Imagenes/Versiones_IOS.jpg
+TEXTO_RELEASE.txt
 *.log
 # copias comprimidas (p. ej. libimobiledevice.7z)
 *.7z
