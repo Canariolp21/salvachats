@@ -8,6 +8,7 @@
 
 <p align="center">
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0B5F73?logo=windows&logoColor=white">
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-AppImage%20%7C%20tar.gz-0B5F73?logo=linux&logoColor=white">
   <img alt="Python 3" src="https://img.shields.io/badge/Python-3-14A3A8?logo=python&logoColor=white">
   <img alt="English, Spanish and Portuguese" src="https://img.shields.io/badge/languages-EN%20%7C%20ES%20%7C%20PT-2B62A8">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-17714B">
@@ -20,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇️ Download SalvaChats for Windows</b></a>
+  <a href="../../releases/latest"><b>⬇️ Download SalvaChats for Windows or Linux</b></a>
   &nbsp;·&nbsp; <a href="#how-to-use-it">How to use it</a>
   &nbsp;·&nbsp; <a href="Manual_SalvaChats_EN.pdf">PDF manual</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
@@ -50,7 +51,7 @@
 
 WhatsApp has no button to download all your photos and chats to your computer. SalvaChats does it for you:
 
-- **iPhone:** it reads the backup you make on your PC with *Apple Devices* (or iTunes) and extracts everything from WhatsApp, **sorted by chat** and with the **real date** of each message in the file name.
+- **iPhone:** it reads the backup you make on your PC with *Apple Devices* (or iTunes; on Linux the app makes it itself) and extracts everything from WhatsApp, **sorted by chat** and with the **real date** of each message in the file name.
 - **Android:** connect the phone with a cable and it copies the WhatsApp folder to your PC, sorted by type, year and month.
 
 You can also **read your iPhone chats** inside the app, just like on the phone, with photos, videos and voice notes that play without leaving the window.
@@ -79,6 +80,10 @@ You can also **read your iPhone chats** inside the app, just like on the phone, 
     <td><img src="docs/img/en/08_modo_oscuro.png" alt="Dark mode"><br><sub><b>Dark mode</b>, one click away.</sub></td>
     <td><img src="docs/img/en/09_otro_idioma.png" alt="The app in Portuguese"><br><sub><b>Three languages:</b> English, Spanish and Portuguese.</sub></td>
   </tr>
+  <tr>
+    <td><img src="docs/img/en/10_linux_copia.png" alt="Linux"><br><sub><b>Linux:</b> the iPhone backup is made from the app itself.</sub></td>
+    <td><img src="docs/img/en/11_linux.png" alt="The same app on Linux"><br><sub><b>The same app on Linux:</b> same screens and options as on Windows.</sub></td>
+  </tr>
 </table>
 
 ## What it can do
@@ -101,7 +106,8 @@ It also:
 - Is available in **English, Spanish and Portuguese**, with **light and dark mode**.
 - Searches your messages and opens the chat at the one you choose.
 - Stays light with very long chats: it only loads what you are looking at.
-- Detects whether *Apple Devices* is missing and offers to install it from the Microsoft Store.
+- Runs on **Windows and Linux**.
+- On Windows, detects whether *Apple Devices* is missing and offers to install it from the Microsoft Store. On Linux, it makes the iPhone backup itself.
 - Shows the iPhone's capacity when it is connected by cable.
 - Saves to your real Desktop, even if you moved it to another drive.
 - **Only reads.** It changes nothing on the phone or in the backup.
@@ -112,25 +118,48 @@ It also:
 
 ### Option A: the ready-made program (recommended)
 
+**Windows**
+
 1. Download `SalvaChats.exe` from [Releases](../../releases/latest).
 2. Double-click it. There is nothing else to install.
 
 > Windows may say “Windows protected your PC” because the program is not signed. Click **More info → Run anyway**.
 
-The app starts in your Windows language. You can change it at the top right.
+**Linux**
+
+1. Download `SalvaChats-x86_64.AppImage` from [Releases](../../releases/latest).
+2. Allow it to run: right-click → **Properties** → allow executing as a program. Or in a terminal: `chmod +x SalvaChats-x86_64.AppImage`
+3. Double-click it. There is nothing to install.
+
+If you prefer a normal folder to an AppImage, download `SalvaChats-2.1.0-linux-x86_64.tar.gz` instead. Extract it and open `SalvaChats` inside the folder (or type `./SalvaChats` in a terminal). It is the same program.
+
+> It needs a 64-bit PC (x86_64) with Ubuntu 22.04, Linux Mint 21 or a distribution from that time or later (glibc 2.35 or newer). If a component needed to connect the phone is missing, the app gives you the command to install it.
+
+The app starts in your system language. You can change it at the top right.
 
 ### Option B: from the source code (with Python)
 
 1. Download the project (green button **Code → Download ZIP**) and unzip it.
-2. Double-click **`Iniciar.bat`** (“Start”). The first time, it downloads the components (about 140 MB). If you don't have Python, it installs it and you have to open the file again.
+2. **On Windows**, double-click **`Iniciar.bat`** (“Start”). The first time, it downloads the components (about 140 MB). If you don't have Python, it installs it and you have to open the file again.
+   **On Linux**, open a terminal in the folder and type `bash Iniciar.sh`.
 
-### iPhone, step by step
+### iPhone on Windows, step by step
 
 1. Install **Apple Devices** from the Microsoft Store (or iTunes).
 2. Connect the iPhone with a cable, unlock it and tap **Trust**.
 3. In *General → Backups*, choose **“Back up all of the data on your iPhone to this computer”** and click **Back Up Now**.
    If you turn on *Encrypt local backup*, write down the password: SalvaChats will ask for it.
 4. Open SalvaChats, choose the backup (the latest one is at the top), select what to save and click **Export selected data**.
+
+### iPhone on Linux, step by step
+
+1. Connect the iPhone with a cable and unlock it.
+2. In SalvaChats, click **Back up the iPhone**, choose where to save the backup and click **Start**.
+3. On the iPhone, tap **Trust** and enter the passcode when asked.
+4. Wait without unplugging the cable. The first backup can take an hour or more; later ones only add what is new.
+5. Select what to save and click **Export selected data**.
+
+> The whole iPhone is backed up, not just WhatsApp, so you need enough disk space. If the iPhone already encrypted its backups, this one will be encrypted too, with the same password.
 
 ### Android, step by step
 
@@ -174,7 +203,8 @@ WhatsApp_Android\
 
 - Only what the phone has **downloaded** is included. If an old photo looks blurry in WhatsApp (not downloaded), it will not be in the backup.
 - On **Android**, files cannot be separated by chat and chats cannot be read: WhatsApp does not record which chat each file belongs to, and messages are encrypted on the phone.
-- It runs on **Windows 10 and 11**.
+- It runs on **Windows 10 and 11** and on 64-bit **Linux** (Ubuntu 22.04 or later and equivalents). There is no Mac version.
+- On Linux, the Android phone is read through GVfs, which GNOME, Cinnamon, MATE and Xfce already include. On KDE you may have to install it, or copy the folder with the file manager and use “Choose folder…”.
 - iCloud backups do not work: you need a **local** backup on the PC.
 
 ## FAQ
@@ -182,7 +212,7 @@ WhatsApp_Android\
 <details>
 <summary><b>My iPhone backup does not show up</b></summary>
 
-Check in Apple Devices that the backup finished. If you saved it in another folder, use “Choose folder…” and pick the folder that contains `Manifest.db`.
+On Windows, check in Apple Devices that the backup finished. On Linux, click “Back up the iPhone”. If you saved it in another folder, use “Choose folder…” and pick the folder that contains `Manifest.db`.
 </details>
 
 <details>
@@ -195,6 +225,12 @@ It is the password you set when you turned on “Encrypt local backup” in Appl
 <summary><b>It does not detect my Android phone</b></summary>
 
 Unlock the phone, pull down the notification bar and choose “File transfer” in the USB options. If the phone shows up as a drive (E:, F:…), use “Choose folder…”.
+</details>
+
+<details>
+<summary><b>On Linux, the AppImage does not open</b></summary>
+
+Check that it is allowed to run (`chmod +x`). If it still does not open, run it in a terminal to see why. If the message mentions FUSE, open it with `./SalvaChats-x86_64.AppImage --appimage-extract-and-run`, or download the `.tar.gz` version, which does not need FUSE.
 </details>
 
 <details>
@@ -220,7 +256,13 @@ py -3 -m venv .venv
 .venv\Scripts\python salvachats.py --backup "BACKUP_FOLDER" --out "OUTPUT_FOLDER" [--password PASSWORD] [--incluir Fotos,Videos,Audios,Documentos,Stickers] [--sin-chats] [--plano]
 ```
 
+On Linux it is the same with `python3 -m venv .venv` and `.venv/bin/python`, or simply `bash Iniciar.sh`, which also accepts the command-line options. The iPhone backup needs the `usbmuxd` and `libimobiledevice-utils` packages (the AppImage and the `.tar.gz` only need `usbmuxd`).
+
 **Build the `.exe`:** double-click [`Crear_EXE.bat`](Crear_EXE.bat) after opening `Iniciar.bat` once. It uses PyInstaller and leaves the program in `dist\SalvaChats.exe`.
+
+**Build the Linux files:** `bash Crear_AppImage.sh` on Ubuntu 22.04. The packages it needs are listed at the top of the file. It compiles libimobiledevice and leaves the AppImage and the `.tar.gz` in `dist/`.
+
+**Windows and Linux share the same code.** What changes on Linux is in `linux.py` and `copia.py`, and is used automatically depending on the system.
 
 **Translate:** the Spanish texts are the keys in `idiomas/en.json` and `idiomas/pt.json`. After changing a text, run `comprobar_idiomas.py`.
 
@@ -233,17 +275,22 @@ nucleo.py              app state and background tasks
 base.py                light and dark theme, icons and shared widgets
 pantallas.py           export, progress and help
 visor.py               chat viewer
+linux.py               Linux: iPhone backup, Android by cable and components
+copia.py               Linux: “Back up the iPhone” window
 diagnostico.py         diagnostics window (Ctrl+Shift+W)
 textos_ayuda.py        help texts
 idioma.py, idiomas/    translations (English and Portuguese)
 comprobar_idiomas.py   warns if a translation is missing
 Iniciar.bat            easy start (prepares .venv with the dependencies)
 Crear_EXE.bat          builds the .exe with PyInstaller
+Iniciar.sh             easy start on Linux
+Crear_AppImage.sh      builds the Linux AppImage and .tar.gz
+compilar_libimobiledevice.sh   compiles libimobiledevice for the AppImage
 requirements.txt       Python dependencies
 icono.ico / icono.png  app icon
 logo_salvachats.svg    vector logo
 Imagenes/ios/          our own icons with the iOS version number
-libimobiledevice/      ideviceinfo.exe and its DLLs (iPhone capacity)
+libimobiledevice/      ideviceinfo.exe and its DLLs (iPhone capacity, Windows only)
 licenses/              third-party license texts
 Manual_SalvaChats*.pdf user manual (_EN English, _PT Portuguese, no suffix Spanish)
 READ_ME.txt            short instructions (LEEME.txt in Spanish, LEIA-ME.txt in Portuguese)
@@ -263,9 +310,11 @@ SalvaChats relies on these free projects. Thanks to their authors!
 | [PyCryptodome](https://www.pycryptodome.org/) | encryption (dependency of the above) | BSD / public domain |
 | [FFmpeg](https://ffmpeg.org/) (libraries included in Qt) | reading audio and video | LGPL-2.1 or later |
 | [pywin32](https://github.com/mhammond/pywin32) | access to Windows and Android (MTP) | PSF |
-| [libimobiledevice](https://libimobiledevice.org/) via [imobiledevice-net](https://github.com/libimobiledevice-win32/imobiledevice-net) | reading the iPhone's capacity | LGPL-2.1 |
+| [libimobiledevice](https://libimobiledevice.org/) via [imobiledevice-net](https://github.com/libimobiledevice-win32/imobiledevice-net) | reading the iPhone's capacity and, on Linux, making the backup | LGPL-2.1 |
 | [OpenSSL 1.1](https://www.openssl.org/) (libimobiledevice DLLs) | secure connection to the iPhone | OpenSSL / SSLeay |
-| [PyInstaller](https://pyinstaller.org/) | building the `.exe` | GPL-2.0 with exception |
+| [OpenSSL 3](https://www.openssl.org/) (Linux) | secure connection to the iPhone | Apache-2.0 |
+| [PyInstaller](https://pyinstaller.org/) | building the Windows and Linux programs | GPL-2.0 with exception |
+| [AppImage](https://appimage.org/) | format of the Linux program | MIT |
 | [Inter](https://rsms.me/inter/) font (screenshots, iOS icons and manual) | — | OFL-1.1 |
 
 Details and obligations of each license are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

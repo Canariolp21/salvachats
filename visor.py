@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (QFrame, QHBoxLayout, QLabel, QListView, QMenu, QS
 
 from base import BOLD, C, F, SEMI, Buscador, boton, etiqueta, marco, pintar_icono, preguntar, recurso, tema
 from idioma import N, T, decimal, fecha_larga, miles
-from motor import L, KIND_LABEL
+from motor import LINUX, L, KIND_LABEL
 from nucleo import PAGINA
 from pantallas import UNO_VARIOS, abrir_ruta
 
@@ -32,9 +32,10 @@ FALTA = {"foto": N("Foto no incluida en la copia"), "video": N("Vídeo no inclui
          "audio": N("Audio no incluido en la copia"), "doc": N("Documento no incluido en la copia"),
          "sticker": N("Sticker no incluido en la copia")}
 TIPO_CAT = (("foto", "Fotos"), ("video", "Videos"), ("audio", "Audios"), ("doc", "Documentos"))
-# Archivos que Windows ejecuta al abrirlos: se pregunta antes
+# Archivos que el sistema puede ejecutar al abrirlos: se pregunta antes
 PELIGROSOS = {".exe", ".bat", ".cmd", ".com", ".scr", ".msi", ".vbs", ".vbe", ".js", ".jse", ".wsf", ".ps1", ".lnk",
-              ".hta", ".reg", ".pif", ".jar", ".cpl", ".msc", ".url", ".appref-ms"}
+              ".hta", ".reg", ".pif", ".jar", ".cpl", ".msc", ".url", ".appref-ms", ".sh",
+              ".desktop", ".run", ".appimage", ".deb", ".rpm", ".py"}
 IZQ = Qt.MouseButton.LeftButton
 PAGINAS_MAX = 8          # páginas de mensajes en memoria (8 × 150)
 FOTOS_MAX = 40           # fotos reducidas en memoria
@@ -595,7 +596,7 @@ class Burbuja(QWidget):
             menu.addAction(T("Copiar lo seleccionado") if sel else T("Copiar el texto"),
                            lambda: QGuiApplication.clipboard().setText(sel or m["text"]))
         if self.medio:
-            menu.addAction(T("Abrir con Windows"), lambda: self.conv.abrir.emit(m))
+            menu.addAction(T("Abrir con otro programa" if LINUX else "Abrir con Windows"), lambda: self.conv.abrir.emit(m))
         if not menu.isEmpty():
             menu.exec(e.globalPos())
         menu.deleteLater()
@@ -934,7 +935,7 @@ class Ampliada(QWidget):
         self.m, self.im = m, previa
         self.setGeometry(padre.rect())
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.b = boton(T("Abrir con Windows"), lambda: (abrir(m), self.deleteLater()))
+        self.b = boton(T("Abrir con otro programa" if LINUX else "Abrir con Windows"), lambda: (abrir(m), self.deleteLater()))
         self.b.setParent(self)
         self.b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.b.adjustSize()
@@ -1168,7 +1169,8 @@ class Visor(QWidget):
                                           "¿Abrirlo?", archivo=os.path.basename(datos)), T("Sí"), T("No")):
                 return
             elif not abrir_ruta(datos):
-                self.aviso.emit(T("Windows no tiene ningún programa para abrir ese archivo."))
+                self.aviso.emit(T("No hay ningún programa para abrir ese archivo." if LINUX else
+                                  "Windows no tiene ningún programa para abrir ese archivo."))
 
     # --- lista y buscador
     def _pintar_lista(self, hallados=None):
@@ -1231,7 +1233,7 @@ class Visor(QWidget):
 
     def _abrir(self, m):
         self.rep_pausa()
-        L("clic").info(f"Abrir {KIND_LABEL.get(m['kind'], '?')} con Windows")
+        L("clic").info(f"Abrir {KIND_LABEL.get(m['kind'], '?')} con el sistema")
         self.nu.pedir("archivo", m)
 
     def rep_pausa(self):

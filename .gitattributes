@@ -1,5 +1,7 @@
 # Los .bat necesitan finales de línea de Windows
 *.bat text eol=crlf
+# Los .sh, de Linux
+*.sh text eol=lf
 LEEME.txt text eol=crlf
 READ_ME.txt text eol=crlf
 LEIA-ME.txt text eol=crlf

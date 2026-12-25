@@ -26,11 +26,11 @@ def textos():
                     if isinstance(x, ast.Constant) and isinstance(x.value, str):
                         out[x.value] = 1
     import textos_ayuda as ay
-    for t in ay.HELP_TOPICS:
+    for t in ay.HELP_TOPICS_WINDOWS + ay.HELP_TOPICS_LINUX:
         for x in (t[0].split("·")[0], t[2], t[3], *t[4], t[5], *(b[0] for b in t[6])):
             if x:
                 out[x] = 1
-    for p, r, _g in ay.HELP_FAQ:
+    for p, r, _g in ay.HELP_FAQ_WINDOWS + ay.HELP_FAQ_LINUX:
         out[p] = out[r] = 1
     for x in ("No envía nada a internet.",
               "No envía nada a internet. Solo se conecta para instalar componentes la primera vez."):

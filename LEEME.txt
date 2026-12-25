@@ -45,6 +45,18 @@ Idioma y modo oscuro
 --------------------
 Arriba a la derecha: español, inglés o portugués, y el botón de la luna.
 
+En Linux
+--------
+Son las mismas pantallas y opciones. Cambia esto:
+1. Abre SalvaChats-x86_64.AppImage (dale antes permiso para ejecutarse). Si has descargado el
+   .tar.gz, descomprímelo y abre SalvaChats dentro de la carpeta. Desde el código, escribe en
+   una terminal:  bash Iniciar.sh
+2. La copia del iPhone la hace la propia app: conecta el iPhone, pulsa "Hacer copia del iPhone",
+   elige dónde guardarla y pulsa "Empezar". En el iPhone pulsa "Confiar" y escribe el código.
+   No hace falta ningún programa de Apple.
+3. Si falta algún componente para conectar el móvil, la app te da la orden para instalarlo.
+Funciona en Ubuntu 22.04, Linux Mint 21 y distribuciones de esa época o posteriores (64 bits).
+
 Notas
 -----
 - Solo aparece lo que el iPhone tiene descargado. Si en WhatsApp algunas fotos

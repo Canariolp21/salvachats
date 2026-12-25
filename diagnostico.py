@@ -43,12 +43,15 @@ def detalles_de_arranque(ventana, nucleo):
     lg.info("Carpetas de copias: " + "; ".join(motor.default_backup_roots()))
     lg.info(f"Salida iPhone: {nucleo.salida} · Salida Android: {nucleo.a_salida}")
     mods = []
-    for mod in ("iphone_backup_decrypt", "win32com"):
+    for mod in ("iphone_backup_decrypt",) if motor.LINUX else ("iphone_backup_decrypt", "win32com"):
         try:
             __import__(mod)
             mods.append(mod + " ✓")
         except Exception:
             mods.append(mod + " ✗")
+    if motor.LINUX:
+        import linux
+        mods += [f"{n} {'✓' if ok else '✗'}" for n, ok in (("iPhone", linux.hay_iphone()), ("Android", linux.hay_android()))]
     lg.info(f"Componentes: {', '.join(mods)} · Python {sys.version.split()[0]}")
 
 

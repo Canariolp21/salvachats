@@ -9,6 +9,8 @@ build/
 dist/
 *.spec
 /*.exe
+*.AppImage
+*.tar.gz
 
 # Cosas locales que no son del proyecto
 antiguo/

@@ -12,6 +12,7 @@ nucleo.py       estado de la app y trabajo en segundo plano
 idioma.py       español, inglés y portugués (idiomas/*.json)
 base.py         tema y piezas comunes de la interfaz
 pantallas.py    exportar, progreso y ayuda        visor.py    ver conversaciones
+linux.py, copia.py    copia del iPhone y Android por cable en Linux
 """
 import argparse
 import sys
@@ -26,7 +27,7 @@ def ventana():
     from PySide6.QtWidgets import (QApplication, QLabel, QMenu, QPushButton, QSplashScreen, QStackedWidget, QVBoxLayout,
                                    QWidget)
 
-    from base import C, F, Aviso, Segmento, boton, etiqueta, marco, pintar_icono, preguntar, recurso, tema
+    from base import C, F, Aviso, Segmento, boton, marco, pintar_icono, preguntar, recurso, tema
 
     class BotonTema(QPushButton):
         def __init__(self):
@@ -119,8 +120,6 @@ def ventana():
                 b.addWidget(x)
                 self.tabs[k] = x
             b.addStretch(1)
-            self.info = etiqueta("", "mini")
-            b.addWidget(self.info)
             b.addSpacing(14)
             self.seg = Segmento([("iphone", "iPhone"), ("android", "Android")])
             self.seg.elegir(nu.modo, False)
@@ -152,7 +151,6 @@ def ventana():
             for w in (self.iph, self.andr):
                 w.ayuda.connect(self.abrir_ayuda)
                 w.empezar.connect(self.empezar)
-            self.iph.copia_elegida.connect(self._info)
             self.visor.exportar.connect(self.exportar_chat)
             self.prog.volver.connect(self._volver)
             self.ayuda.accion.connect(self.accion)
@@ -163,15 +161,10 @@ def ventana():
                 self.layout().removeWidget(fuera)
                 fuera.hide()
                 fuera.deleteLater()
-            self._info()
             self._poner_modo()
             self.ir(self.pestana)
 
         # --- barra de arriba
-        def _info(self):
-            b = self.nu.copia
-            self.info.setText(f"{b.device} · iOS {b.ios}" if b else "")
-
         def _tema(self):
             tema.poner(not tema.oscuro)
             motor._save_settings({"oscuro": tema.oscuro})
@@ -220,7 +213,6 @@ def ventana():
             android = self.nu.modo == "android"
             self.setWindowTitle("SalvaChats · " + ("Android" if android else "iPhone"))
             self.tabs["visor"].setVisible(not android)
-            self.info.setVisible(not android)
             self.ayuda.poner_modo(android)
 
         def modo(self, m):
@@ -358,6 +350,8 @@ def ventana():
     if sys.platform == "win32":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("SalvaChats.App")
+    elif motor.LINUX:
+        QApplication.setDesktopFileName("salvachats")
     motor.setup_logging()
     app = QApplication.instance() or QApplication(sys.argv[:1])
     app.setApplicationName("SalvaChats")
@@ -366,7 +360,7 @@ def ventana():
     poner_idioma(motor._load_settings().get("idioma") or elegir_por_sistema(QLocale.system().uiLanguages()))
     traducir_qt()
     from PySide6 import __version__ as pv
-    motor.app_log(f"=== Inicio · SalvaChats {motor.VERSION} · {'exe' if motor.FROZEN else 'python'} · "
+    motor.app_log(f"=== Inicio · SalvaChats {motor.VERSION} · {('AppImage' if motor.LINUX else 'exe') if motor.FROZEN else 'python'} · "
                   f"Python {sys.version.split()[0]} · PySide6 {pv} · {sys.platform} · idioma {idioma()}")
     s = Carga()
     s.show()

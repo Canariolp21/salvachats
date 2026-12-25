@@ -4,6 +4,30 @@
 
 What changes in each version of SalvaChats. The newest one is at the top.
 
+## [2.1.0] - 2026-12-25
+
+SalvaChats now also runs on Linux.
+
+### Added
+
+- **Linux version**, as an AppImage: one file that needs no installation. There is also a `.tar.gz` with the same program in a normal folder. It has the same screens, options and languages as the Windows version.
+- **iPhone backup from the app itself (Linux):** Apple Devices does not exist on Linux, so SalvaChats makes the backup. Connect the iPhone, click “Back up the iPhone” and follow the instructions on screen. The next backups only add what is new.
+- **Android by cable on Linux:** the app opens the phone by itself, with the same options as on Windows.
+- If a system component is missing on Linux, the app says which one and gives the command to install it.
+- The app version is shown at the bottom left, on the export screen and in the help, on Windows and Linux.
+- `Iniciar.sh` opens the app from the code on Linux and `Crear_AppImage.sh` builds the AppImage and the `.tar.gz`.
+- New Linux chapter in the PDF manual, in all three languages.
+
+### Changed
+
+- The iPhone name and iOS version no longer appear in the top bar: they are already shown on the backup card.
+- When you open a received file, the app also asks first if it is a Linux program or script.
+
+### Unchanged
+
+- The Windows version works the same as 2.0.0.
+- Exported folders and files have the same names on Windows and Linux.
+
 ## [2.0.0] - 2026-12-24
 
 New interface, built from scratch with PySide6 (Qt).

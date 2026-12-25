@@ -46,6 +46,18 @@ Language and dark mode
 ----------------------
 At the top right: English, Spanish or Portuguese, and the moon button.
 
+On Linux
+--------
+The screens and options are the same. This is what changes:
+1. Open SalvaChats-x86_64.AppImage (first allow it to run). If you downloaded the .tar.gz,
+   extract it and open SalvaChats inside the folder. From the source code, type in a
+   terminal:  bash Iniciar.sh
+2. The app makes the iPhone backup itself: connect the iPhone, click "Back up the iPhone",
+   choose where to save it and click "Start". On the iPhone, tap "Trust" and enter the passcode.
+   No Apple program is needed.
+3. If a component needed to connect the phone is missing, the app gives you the command to install it.
+It runs on Ubuntu 22.04, Linux Mint 21 and distributions from that time or later (64-bit).
+
 Notes
 -----
 - Only what the iPhone has downloaded is included. If some old photos look blurry

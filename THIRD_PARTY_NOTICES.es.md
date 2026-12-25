@@ -49,7 +49,20 @@ El `.exe` hecho con PyInstaller lleva dentro Python, los paquetes de arriba (men
 - Las bibliotecas de FFmpeg que trae Qt se distribuyen bajo la **LGPL-2.1 o posterior**. Información de Qt: <https://doc.qt.io/qt-6/qtmultimedia-attribution-ffmpeg.html>.
 - **Puedes cambiar estas bibliotecas por otra versión:** instala la que quieras en `.venv` y ejecuta `Iniciar.bat`, o crea tu propio `.exe` con `Crear_EXE.bat`. Todo el código de SalvaChats necesario está en este repositorio.
 
-## 4. Recursos gráficos
+## 4. Incluidos solo en los programas de Linux de Releases (AppImage y .tar.gz)
+
+Los dos llevan dentro Python y los paquetes de la sección 2 (menos pywin32 y, de PyInstaller, solo el arranque), sin modificar. Además incluyen:
+
+| Componente | Uso | Licencia | Código |
+|---|---|---|---|
+| libimobiledevice 1.4.0, libplist 2.7.0, libusbmuxd 2.1.1, libimobiledevice-glue 1.3.2 | copia y capacidad del iPhone | LGPL-2.1 ([texto](licenses/LGPL-2.1.txt)) | <https://github.com/libimobiledevice/libimobiledevice/releases/tag/1.4.0>, <https://github.com/libimobiledevice/libplist/releases/tag/2.7.0>, <https://github.com/libimobiledevice/libusbmuxd/releases/tag/2.1.1>, <https://github.com/libimobiledevice/libimobiledevice-glue/releases/tag/1.3.2> |
+| OpenSSL 3.0 (de Ubuntu 22.04) | conexión segura con el iPhone | Apache-2.0 ([texto](licenses/Apache-2.0.txt)) | <https://packages.ubuntu.com/source/jammy/openssl> |
+| Bibliotecas del sistema de Ubuntu 22.04 que necesita Qt (GLib, XCB, libxkbcommon, D-Bus, libstdc++ y otras) | interfaz | las suyas (LGPL, MIT, GPL con excepción…) | <https://packages.ubuntu.com/jammy/> |
+| Arranque de AppImage (type2-runtime), solo en el AppImage | abrir el archivo | MIT | <https://github.com/AppImage/type2-runtime> |
+
+SalvaChats ejecuta las herramientas de libimobiledevice como programas aparte (no las enlaza). Las compila sin cambios `compilar_libimobiledevice.sh`. **Puedes cambiar cualquiera de estas bibliotecas:** sustituye el archivo en la carpeta `_internal` del `.tar.gz` (o del AppImage, extraído con `--appimage-extract`), o crea el tuyo con `Crear_AppImage.sh`. Lo dicho arriba sobre Qt, PySide6 y FFmpeg también vale para los programas de Linux.
+
+## 5. Recursos gráficos
 
 - Icono y logo de SalvaChats (`icono.*`, `logo_salvachats.svg`): propios del proyecto, MIT.
 - Dibujos de los iPhone y fondos de pantalla de la ficha: dibujados por código, propios del proyecto.

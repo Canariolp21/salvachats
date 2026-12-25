@@ -4,6 +4,30 @@
 
 Aqui fica anotado o que muda em cada versão do SalvaChats. A mais recente está em cima.
 
+## [2.1.0] - 2026-12-25
+
+O SalvaChats também funciona no Linux.
+
+### Adicionado
+
+- **Versão para Linux**, em formato AppImage: um só ficheiro que não é preciso instalar. Há também um `.tar.gz` com o mesmo programa numa pasta normal. Tem os mesmos ecrãs, opções e idiomas da versão para Windows.
+- **Cópia do iPhone a partir da própria app (Linux):** no Linux não existe o Dispositivos Apple, por isso é o SalvaChats que faz a cópia. Ligue o iPhone, clique em «Fazer cópia do iPhone» e siga as indicações do ecrã. As cópias seguintes só acrescentam o que é novo.
+- **Android por cabo no Linux:** a app abre o telemóvel sozinha, com as mesmas opções do Windows.
+- Se no Linux faltar algum componente do sistema, a app diz qual é e dá o comando para o instalar.
+- A versão da app aparece em baixo à esquerda, no ecrã de exportar e na ajuda, no Windows e no Linux.
+- O `Iniciar.sh` abre a app a partir do código no Linux e o `Crear_AppImage.sh` cria o AppImage e o `.tar.gz`.
+- Capítulo novo sobre o Linux no manual em PDF, nos três idiomas.
+
+### Alterado
+
+- O nome do iPhone e a versão do iOS já não aparecem na barra de cima: já se veem no cartão da cópia.
+- Ao abrir um ficheiro recebido, a app também pergunta antes se for um programa ou um script do Linux.
+
+### Sem alterações
+
+- A versão para Windows funciona como a 2.0.0.
+- As pastas e os ficheiros exportados têm os mesmos nomes no Windows e no Linux.
+
 ## [2.0.0] - 2026-12-24
 
 Interface nova, feita de raiz com PySide6 (Qt).

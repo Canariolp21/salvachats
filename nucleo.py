@@ -69,6 +69,7 @@ class Nucleo(QObject):
         self.cancelar = threading.Event()
         self.apple = None
         self._cap = False
+        self.copiando = None         # Linux: para cancelar la copia del iPhone que se está haciendo
         # visor
         self.v_ruta, self.v_estado, self.v_error, self.chats, self.v_chat = None, "nada", "", [], None
         self.vivas = set()           # mensajes en pantalla: solo se preparan sus fotos
@@ -114,6 +115,11 @@ class Nucleo(QObject):
         self.extra.remove(d)
         return False
 
+    def anyadir_copia(self, ruta):
+        """Vuelve a buscar y elige la copia recién hecha."""
+        self.buscar_copias()
+        self.sel = next((i for i, b in enumerate(self.copias) if b.path == ruta), self.sel)
+
     def mirar_capacidad(self):
         b = self.copia
         if b is None or self._cap:
@@ -138,6 +144,24 @@ class Nucleo(QObject):
 
     def instalar_apple(self):
         self._suelto(lambda: self._di("apple_instalado", motor.install_apple_devices()))
+
+    # ------------------------------------------------------------ copia del iPhone (Linux)
+    def hacer_copia(self, carpeta):
+        import linux
+        self.copiando = ev = threading.Event()
+
+        def f():
+            try:
+                fin = ("hecha", linux.hacer_copia(carpeta, lambda e, d: self._di("copia", (e, d)), ev))
+            except motor.Cancelled:
+                fin = ("cancelada", None)
+            except Exception as e:
+                L("copia").error("La copia del iPhone falló:\n" + traceback.format_exc().rstrip())
+                fin = ("fallo", str(e) or repr(e))
+            self.copiando = None
+            self._di("copia", fin)
+        self._copia = threading.Thread(target=f, daemon=True)
+        self._copia.start()
 
     # ------------------------------------------------------------ exportar
     def _avisos(self):
@@ -294,17 +318,26 @@ class Nucleo(QObject):
                             import win32com.client  # noqa: F401
                         except Exception:
                             ok = False
+                    elif motor.LINUX:
+                        import linux
+                        ok = linux.hay_android()
                     moviles = motor.find_android_phones() if ok else []
                     firma = (ok, [(p["name"], p["storage"], p["media"], p["locked"]) for p in moviles])
                     if firma != ultimo:
                         ultimo = firma
-                        lg.info(f"Detección USB: pywin32 {'sí' if ok else 'no'} · {len(moviles)} móviles")
+                        lg.info(f"Detección USB: componentes {'sí' if ok else 'no'} · {len(moviles)} móviles")
                     self._di("a_moviles", (ok, moviles))
                 elif tipo == "scan":
                     origen, que = a
                     if fuente:
                         fuente.close()
-                    fuente = motor.FolderAndroidSource(que) if isinstance(que, str) else motor.MtpAndroidSource(que)
+                    if isinstance(que, str):
+                        fuente = motor.FolderAndroidSource(que)
+                    elif motor.LINUX:
+                        import linux
+                        fuente = linux.FuenteMtp(que)
+                    else:
+                        fuente = motor.MtpAndroidSource(que)
                     if isinstance(que, str) and not fuente.media:
                         self._di("a_contado", (origen, None, T("En esa carpeta no está la carpeta de WhatsApp.")))
                         continue
@@ -324,5 +357,8 @@ class Nucleo(QObject):
         self._aq.put(("salir",))
         for h in self._hilos:
             h.join(3)
+        if self.copiando:
+            self.copiando.set()
+            self._copia.join(25)
 
 

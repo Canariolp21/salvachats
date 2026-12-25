@@ -22,8 +22,9 @@ import traceback
 from idioma import N, T, decimal
 
 APP_NAME = "SalvaChats"
-VERSION = "2.0.0"
-# True cuando se ejecuta el .exe (PyInstaller): todo viene incluido y no hay nada que instalar
+VERSION = "2.1.0"
+LINUX = sys.platform.startswith("linux")
+# True cuando se ejecuta el .exe o el AppImage (PyInstaller): todo viene incluido y no hay nada que instalar
 FROZEN = bool(getattr(sys, "frozen", False))
 APPLE_EPOCH = 978307200  # 2001-01-01 en segundos Unix
 
@@ -47,6 +48,9 @@ SKIP_EXT = {".thumb", ".tmp"}
 # --------------------------------------------------------------------------
 
 def default_backup_roots():
+    if LINUX:
+        import linux
+        return linux.carpetas_copias()
     roots = []
     home = os.path.expanduser("~")
     appdata = os.environ.get("APPDATA", os.path.join(home, "AppData", "Roaming"))
@@ -62,6 +66,9 @@ def default_backup_roots():
 
 def windows_desktop():
     """Escritorio real de Windows (puede estar movido a otra unidad)."""
+    if LINUX:
+        import linux
+        return linux.escritorio()
     try:
         import winreg
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
@@ -125,8 +132,12 @@ def model_name(product_type):
 def connected_capacity(udid):
     """Capacidad en GB del iPhone si está conectado por cable y hay 'ideviceinfo'
     (libimobiledevice) disponible. Si no, None."""
-    exe = shutil.which("ideviceinfo")
-    if not exe:
+    if LINUX:
+        import linux
+        exe = linux.herramienta("ideviceinfo")
+    else:
+        exe = shutil.which("ideviceinfo")
+    if not exe and not LINUX:
         try:
             here = getattr(sys, "_MEIPASS", None) or os.path.dirname(os.path.abspath(__file__))
         except NameError:
@@ -219,8 +230,12 @@ def app_dir():
 
 def log_path():
     """log\\app.log junto a la app: junto al .exe si es el .exe, junto al .py si no.
-    Si esa carpeta no se puede escribir, en la carpeta temporal de Windows."""
-    if FROZEN:
+    En Linux, en ~/.local/share/SalvaChats/log: el AppImage no se puede escribir por dentro.
+    Si esa carpeta no se puede escribir, en la carpeta temporal del sistema."""
+    if LINUX:
+        base = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share"),
+                            "SalvaChats")
+    elif FROZEN:
         base = os.path.dirname(os.path.abspath(sys.executable))
     else:
         try:
@@ -572,7 +587,7 @@ class EncryptedSource:
             raise RuntimeError(
                 T("La copia está cifrada y falta el componente «iphone_backup_decrypt».") + "\n" +
                 (T("Vuelve a generar el .exe con Crear_EXE.bat.") if FROZEN else
-                 T("Ábrelo con Iniciar.bat: lo instala solo.")))
+                 T("Ábrelo con Iniciar.sh: lo instala solo." if LINUX else "Ábrelo con Iniciar.bat: lo instala solo.")))
         if not password:
             raise RuntimeError(T("La copia está cifrada: escribe la contraseña de la copia de seguridad."))
         self.eb = EncryptedBackup(backup_directory=backup_dir, passphrase=password)
@@ -1276,7 +1291,10 @@ def _is_dir_item(item, name):
 
 def find_android_phones():
     """Móviles conectados por USB que Windows ve como dispositivos portátiles (MTP).
-    Devuelve una lista de dicts. Solo Windows; necesita pywin32. Llamar desde un hilo con COM."""
+    Devuelve una lista de dicts. En Windows necesita pywin32 y llamarse desde un hilo con COM."""
+    if LINUX:
+        import linux
+        return linux.moviles_android()
     if sys.platform != "win32":
         return []
     try:
@@ -1548,14 +1566,21 @@ def run_android_export(source, out_dir, categories=("Fotos", "Videos"), include_
 
 def _run_hidden(cmd, timeout=60):
     import subprocess
+    env = None
+    if LINUX:
+        import linux
+        env = linux.entorno()
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env,
                           creationflags=flags, encoding="utf-8", errors="replace")
 
 
 def detect_apple_app():
     """Devuelve {'found': bool, 'name': str, 'appid': str|None, 'exe': str|None}.
-    En sistemas que no son Windows devuelve found=True (no aplica)."""
+    En Linux, found indica si están los componentes para conectar el iPhone."""
+    if LINUX:
+        import linux
+        return {"found": linux.hay_iphone(), "name": "", "appid": None, "exe": None}
     if os.name != "nt":
         return {"found": True, "name": "", "appid": None, "exe": None}
     # 1) Apps del menú Inicio (Dispositivos Apple o iTunes de la Store)

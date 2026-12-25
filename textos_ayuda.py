@@ -3,8 +3,9 @@
 
 HELP_TOPICS: (grupo, id, título, introducción, pasos, aviso, botones). «Otros·iPhone» = sección Otros, solo iPhone.
 HELP_FAQ: (pregunta, respuesta, grupo)
+En Linux cambian algunos temas y respuestas: están al final.
 """
-from motor import FROZEN
+from motor import FROZEN, LINUX
 
 INTERNET = ("No envía nada a internet." if FROZEN else
             "No envía nada a internet. Solo se conecta para instalar componentes la primera vez.")
@@ -109,3 +110,45 @@ HELP_FAQ = [
     ("La capacidad del iPhone no aparece",
      "Solo se muestra con el iPhone conectado por cable, desbloqueado y con «Confiar» aceptado.", "iPhone"),
 ]
+
+# --- Linux: lo que cambia. Mismo id o misma pregunta que arriba.
+TEMAS_LINUX = [
+    ("iPhone", "copia", "Crear la copia del iPhone",
+     "La app no lee el iPhone directamente: lee una copia de seguridad. En Linux la hace la propia app, sin programas "
+     "de Apple. Hazla una vez, o cada vez que quieras traer lo nuevo.",
+     ["Conecta el iPhone por cable y desbloquéalo.",
+      "Pulsa «Hacer copia del iPhone», elige dónde guardarla y pulsa «Empezar».",
+      "En el iPhone pulsa «Confiar» y escribe el código cuando lo pida.",
+      "Espera sin desconectar el cable. Al terminar, la copia sale elegida en la lista."],
+     "Si el iPhone ya cifraba sus copias con Dispositivos Apple, Finder o iTunes, esta también sale cifrada, con la misma "
+     "contraseña.",
+     [("Hacer copia del iPhone", "apple"), ("Buscar copias", "refresh")]),
+    ("iPhone", "cifrada", "Copias cifradas y contraseña",
+     "Una copia cifrada guarda más datos (contraseñas, salud…) y está protegida con la contraseña que elegiste "
+     "al activar el cifrado.",
+     HELP_TOPICS[1][4], HELP_TOPICS[1][5], []),
+    ("iPhone", "visor", HELP_TOPICS[3][2], HELP_TOPICS[3][3],
+     HELP_TOPICS[3][4][:-1] +
+     ["Con el botón derecho puedes abrir un archivo con otro programa o copiar el texto de un mensaje."],
+     None, HELP_TOPICS[3][6]),
+    ("Android", "usb", HELP_TOPICS[4][2], HELP_TOPICS[4][3],
+     HELP_TOPICS[4][4][:-1] +
+     ["Si no lo detecta, copia la carpeta de WhatsApp del móvil al PC con el gestor de archivos y usa «Elegir carpeta…»."],
+     HELP_TOPICS[4][5], HELP_TOPICS[4][6]),
+    ("Android", "orden", HELP_TOPICS[5][2], HELP_TOPICS[5][3],
+     ["Fotos/2026/12 - Diciembre/IMG-20261215-WA0003.jpg"] + HELP_TOPICS[5][4][1:], None, []),
+]
+FAQ_LINUX = {
+    "No aparece mi copia del iPhone":
+        "Pulsa «Hacer copia del iPhone» para crearla. Si ya la tienes en otra carpeta, usa «Elegir carpeta…» y elige la "
+        "carpeta que contiene Manifest.db.",
+    "«Contraseña incorrecta»":
+        "Es la contraseña que pusiste al activar el cifrado de las copias, no la del iPhone ni la de tu Apple ID.",
+    "Un audio o un vídeo no se reproduce":
+        "Haz clic encima con el botón derecho y elige «Abrir con otro programa».",
+}
+HELP_TOPICS_LINUX = [next((x for x in TEMAS_LINUX if x[1] == t[1]), t) for t in HELP_TOPICS]
+HELP_FAQ_LINUX = [(p, FAQ_LINUX.get(p, r), g) for p, r, g in HELP_FAQ]
+HELP_TOPICS_WINDOWS, HELP_FAQ_WINDOWS = HELP_TOPICS, HELP_FAQ
+if LINUX:
+    HELP_TOPICS, HELP_FAQ = HELP_TOPICS_LINUX, HELP_FAQ_LINUX

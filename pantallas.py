@@ -4,14 +4,14 @@ import datetime as dt
 import os
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QFontDatabase
+from PySide6.QtGui import QFontDatabase, QGuiApplication
 from PySide6.QtWidgets import QDialog, QFileDialog, QHBoxLayout, QLabel, QLineEdit, QPlainTextEdit, QVBoxLayout, QWidget
 
 import motor
 from base import (Barra, Buscador, Casilla, Copia, Ficha, Icono, Paso, Telefono, boton, desplazable, etiqueta, fila,
                   linea, logo_ios, marco, preguntar, telefono_android, telefono_iphone, vaciar)
 from idioma import N, T, lista, miles
-from motor import L, fmt_bytes
+from motor import LINUX, L, fmt_bytes
 from nucleo import TIPOS
 from textos_ayuda import HELP_FAQ, HELP_TOPICS
 
@@ -24,13 +24,21 @@ OCULTO = "••••••••••"
 CUANTAS = 4
 
 
+def version():
+    """Línea pequeña con la versión, para el pie de los paneles laterales."""
+    return etiqueta(T("Versión {v}", v=motor.VERSION), "mini")
+
+
 def cuenta(tipo, n):
     uno, varios = UNO_VARIOS[tipo]
     return T(uno if n == 1 else varios, n=miles(n))
 
 
 def abrir_ruta(ruta):
-    """Abre un archivo o una carpeta con el programa de Windows que toque."""
+    """Abre un archivo o una carpeta con el programa del sistema que toque."""
+    if LINUX:
+        import linux
+        return linux.abrir(ruta)
     try:
         if hasattr(os, "startfile"):
             os.startfile(ruta)
@@ -155,6 +163,7 @@ class Exportar(QWidget):
         nl.addWidget(Icono("escudo", 20))
         nl.addWidget(etiqueta(T(self.NOTA), "mini", True), 1)
         v.addWidget(nota)
+        v.addWidget(version())
         a = desplazable(w)
         a.setFixedWidth(250)
         return a
@@ -190,7 +199,6 @@ class Exportar(QWidget):
 
 
 class ExportarIPhone(Exportar):
-    copia_elegida = Signal()
     PASOS = ((N("Elegir la copia"), N("del iPhone en este PC")), (N("Qué guardar"), N("fotos, vídeos y más")),
              (N("Guardar"), N("en tu Escritorio")))
     NOTA = N("Solo lee la copia. No cambia nada en tu iPhone.")
@@ -230,7 +238,8 @@ class ExportarIPhone(Exportar):
         ver.toggled.connect(self._ver_clave)
         cl.addWidget(ver)
         v.addWidget(self.clave_caja)
-        v.addLayout(fila(None, boton(T("¿No ves tu copia? Cómo crearla"), lambda: self.ayuda.emit("copia"), "enlace")))
+        hacer = (boton(T("Hacer copia del iPhone"), self.hacer_copia, "primario"),) if LINUX else ()
+        v.addLayout(fila(*hacer, None, boton(T("¿No ves tu copia? Cómo crearla"), lambda: self.ayuda.emit("copia"), "enlace")))
 
     def _opciones(self, v):
         self.op1 = Casilla(T("Una carpeta por chat"), self.nu.por_chat)
@@ -257,7 +266,9 @@ class ExportarIPhone(Exportar):
         if not bs:
             f, fl = marco("suave", (16, 14, 16, 14), 4)
             fl.addWidget(etiqueta(T("No se ha encontrado ninguna copia del iPhone en este PC."), "fuerte", True))
-            fl.addWidget(etiqueta(T("Pulsa «¿No ves tu copia? Cómo crearla» y sigue los pasos, o «Elegir carpeta…» "
+            fl.addWidget(etiqueta(T("Pulsa «Hacer copia del iPhone», o «Elegir carpeta…» si la tienes en otro sitio."
+                                    if LINUX else
+                                    "Pulsa «¿No ves tu copia? Cómo crearla» y sigue los pasos, o «Elegir carpeta…» "
                                     "si la tienes en otro sitio."), "suave", True))
             self.caja.addWidget(f)
         ver = range(len(bs)) if self.todas else sorted({*range(min(CUANTAS, len(bs))), *([sel] if bs else [])})
@@ -291,7 +302,6 @@ class ExportarIPhone(Exportar):
             self.campo("serie", OCULTO if b.serial else "")
             self.ver_serie.setText(T("Mostrar"))
             self.nu.mirar_capacidad()
-        self.copia_elegida.emit()
 
     def _elegir(self, i):
         self.nu.sel = i
@@ -314,6 +324,8 @@ class ExportarIPhone(Exportar):
         L("clic").info("Buscar copias")
         self.nu.buscar_copias()
         self.pintar_copias()
+        if LINUX:
+            self.nu.mirar_apple()        # por si ya se han instalado los componentes
         n = len(self.nu.copias)
         self.aviso.emit(T("No se ha encontrado ninguna copia") if not n else
                         T("1 copia encontrada") if n == 1 else T("{n} copias encontradas", n=n))
@@ -331,6 +343,26 @@ class ExportarIPhone(Exportar):
         if d:
             self.dest.setText(os.path.join(os.path.normpath(d), "WhatsApp_iPhone"))
 
+    # --- hacer la copia (Linux)
+    def hacer_copia(self):
+        from copia import HacerCopia
+        L("clic").info("Hacer copia del iPhone")
+        if self.nu.apple and not self.nu.apple["found"]:
+            self.aviso.emit(T("Primero instala los componentes que faltan para conectar el iPhone."))
+            self.nu.mirar_apple()
+            return
+        d = HacerCopia(self, self.nu)
+        d.exec()
+        if d.hecha:
+            self.nu.anyadir_copia(d.hecha)
+            self.pintar_copias()
+            self.aviso.emit(T("Copia terminada"))
+        d.deleteLater()
+
+    def _copiar_orden(self, orden):
+        QGuiApplication.clipboard().setText(orden)
+        self.aviso.emit(T("Orden copiada. Pégala en una terminal y, al terminar, pulsa «Buscar copias»."))
+
     # --- Dispositivos Apple
     def _banda(self, texto, nombre="aviso", bt=None, fn=None):
         vaciar(self.bl)
@@ -346,7 +378,14 @@ class ExportarIPhone(Exportar):
         i = self.nu.apple
         if i is None or self.instalando:
             return
-        if i["found"]:
+        if LINUX:
+            self.banda.hide()
+            if not i["found"]:
+                import linux
+                orden = linux.instalar("iphone")
+                self._banda(T("Faltan componentes para conectar el iPhone. Instálalos con esta orden en una terminal: "
+                              "{orden}", orden=orden), "aviso", T("Copiar orden"), lambda: self._copiar_orden(orden))
+        elif i["found"]:
             self.banda.hide()
             if self.recien:
                 self._banda(T("{app} está instalado. Ábrelo, conecta el iPhone y haz una copia en «este ordenador».",
@@ -357,7 +396,9 @@ class ExportarIPhone(Exportar):
 
     def abrir_apple(self):
         i = self.nu.apple
-        if i and not i["found"]:
+        if LINUX:
+            self.hacer_copia()
+        elif i and not i["found"]:
             if preguntar(self, "SalvaChats", T("¿Instalar «Dispositivos Apple» ahora?"), T("Sí"), T("No")):
                 self.instalar()
         elif i and (i["appid"] or i["exe"]):
@@ -451,7 +492,8 @@ class ExportarAndroid(Exportar):
         v.addLayout(fila(op1, op2, None, sp=24))
         self._destino(v, self.nu.a_salida, lambda t: setattr(self.nu, "a_salida", t), self._cambiar)
         v.addWidget(etiqueta(T("Se ordenará por tipo, año y mes: {ejemplo} (lo enviado, en una subcarpeta «Enviados»)",
-                               ejemplo="Fotos\\2026\\12 - Diciembre\\IMG-20261215-WA0003.jpg"), "suave", True))
+                               ejemplo=os.path.join("Fotos", "2026", "12 - Diciembre", "IMG-20261215-WA0003.jpg")),
+                             "suave", True))
 
     def _fecha(self, cual):
         e = QLineEdit(getattr(self.nu, cual))
@@ -498,6 +540,11 @@ class ExportarAndroid(Exportar):
             nombre = os.path.basename(d) or d
             self._tarjeta(nombre, T("Carpeta elegida: {ruta}", ruta=d), T("Carpeta"), True)
             self._estado(nombre, "", "● " + T("Carpeta del PC"), True)
+        elif self.sin_pywin32 and LINUX:
+            import linux
+            self._tarjeta(T("Falta un componente para leer el móvil"),
+                          T("Instálalo en una terminal: {orden}", orden=linux.instalar("android")))
+            self._estado("", "", T("Sin conectar"), False)
         elif self.sin_pywin32:
             self._tarjeta(T("Falta un componente de Windows"),
                           T("Vuelve a generar el .exe con Crear_EXE.bat.") if motor.FROZEN else
@@ -505,7 +552,8 @@ class ExportarAndroid(Exportar):
             self._estado("", "", T("Sin conectar"), False)
         elif not p:
             self._tarjeta(T("No hay ningún móvil Android conectado"),
-                          T("Conéctalo con el cable USB. Si se ve como una unidad (E:), usa «Elegir carpeta…»."))
+                          T("Conéctalo con el cable USB y desbloquéalo." if LINUX else
+                            "Conéctalo con el cable USB. Si se ve como una unidad (E:), usa «Elegir carpeta…»."))
             self._estado("", "", T("Sin conectar"), False)
         else:
             nombre, esp = T("{movil} · conectado por USB", movil=p["name"]), self._espacio(p)
@@ -838,6 +886,9 @@ class Ayuda(QWidget):
         self.ind.setSpacing(3)
         iv.addLayout(self.ind)
         iv.addStretch(1)
+        pie = version()
+        pie.setContentsMargins(12, 0, 0, 4)
+        iv.addWidget(pie)
         lay.addWidget(izq)
         medio = QWidget()
         medio.setObjectName("pagina")
